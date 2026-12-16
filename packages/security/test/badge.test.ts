@@ -37,20 +37,20 @@ describe('<gully-security-badge>', () => {
   })
 
   it('renders the official badge file by URL in shadow DOM, with an accessible link', async () => {
-    const el = mount({ chain: 'gully', address: ADDR, 'data': 'none' })
+    const el = mount({ chain: 'base', address: ADDR, 'data': 'none' })
     const root = await settle(el)
     const a = root.querySelector('a')!
     const img = root.querySelector('img')!
     expect(a.getAttribute('target')).toBe('_blank')
     expect(a.getAttribute('rel')).toBe('noopener noreferrer')
-    expect(a.getAttribute('aria-label')).toMatch(/^Secured by GullySecurity for 0xabcd\.\.\.abcd on Gully Chain Testnet/)
+    expect(a.getAttribute('aria-label')).toMatch(/^Secured by GullySecurity for 0xabcd\.\.\.abcd on Base/)
     expect(img.getAttribute('src')).toBe(`https://gullysecurity.xyz/brand/badges/${BADGE_FILES.dark}`)
     expect(img.getAttribute('alt')).toBe('Secured by GullySecurity')
     expect(img.getAttribute('width')).toBe('214')
     expect(img.getAttribute('height')).toBe('60')
     expect(root.querySelector('svg')).toBeNull()
     // no data read: links to the score page
-    expect(a.getAttribute('href')).toBe(`https://gullysecurity.xyz/score/gully/${ADDR}`)
+    expect(a.getAttribute('href')).toBe(`https://gullysecurity.xyz/score/base/${ADDR}`)
   })
 
   it('uses the light file, an allowed size and a custom asset base', async () => {
@@ -71,11 +71,11 @@ describe('<gully-security-badge>', () => {
     defineSecurityBadge({
       fetch: stub((p) =>
         p === '/api/security/reports'
-          ? { body: { reports: [{ id: 'sec_pub', input: { kind: 'address', chain: 'gully', address: ADDR }, publishedAt: '2026-10-29T12:00:00Z', url: '/reports/sec_pub', counts: { critical: 0, high: 0, medium: 1, low: 0, info: 0 } }] } }
-          : { body: { chainId: 485590, chainKey: 'gully', address: ADDR, score: 84, grade: 'Strong', stale: false } },
+          ? { body: { reports: [{ id: 'sec_pub', input: { kind: 'address', chain: 'base', address: ADDR }, publishedAt: '2026-10-29T12:00:00Z', url: '/reports/sec_pub', counts: { critical: 0, high: 0, medium: 1, low: 0, info: 0 } }] } }
+          : { body: { chainId: 8453, chainKey: 'base', address: ADDR, score: 84, grade: 'Strong', stale: false } },
       ),
     })
-    const el = mount({ chain: 'gully', address: ADDR })
+    const el = mount({ chain: 'base', address: ADDR })
     const loaded = new Promise<CustomEvent>((r) => el.addEventListener(`${BADGE_TAG}:load`, (e) => r(e as CustomEvent), { once: true }))
     const root = await settle(el)
     const ev = await loaded
@@ -103,18 +103,18 @@ describe('<gully-security-badge>', () => {
   it('does not call the API or show a caption without a valid target, and honours href and caption=hide', async () => {
     const fetch = vi.fn()
     defineSecurityBadge({ fetch: fetch as unknown as typeof globalThis.fetch })
-    const root = await settle(mount({ chain: 'gully', address: '0xbad' }))
+    const root = await settle(mount({ chain: 'base', address: '0xbad' }))
     expect(fetch).not.toHaveBeenCalled()
     expect(root.querySelector('.cap')).toBeNull()
     expect(root.querySelector('a')!.getAttribute('href')).toBe('https://gullysecurity.xyz/')
-    const r2 = await settle(mount({ chain: 'gully', address: ADDR, href: 'https://my.site/security', caption: 'hide', data: 'none' }))
+    const r2 = await settle(mount({ chain: 'base', address: ADDR, href: 'https://my.site/security', caption: 'hide', data: 'none' }))
     expect(r2.querySelector('a')!.getAttribute('href')).toBe('https://my.site/security')
     expect(r2.querySelector('.cap')).toBeNull()
     defineSecurityBadge({ fetch: nothing })
   })
 
   it('re-renders when attributes change', async () => {
-    const el = mount({ chain: 'gully', address: ADDR, data: 'none' })
+    const el = mount({ chain: 'base', address: ADDR, data: 'none' })
     await settle(el)
     el.setAttribute('theme', 'light')
     const root = await settle(el)

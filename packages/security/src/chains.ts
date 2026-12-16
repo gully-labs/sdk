@@ -1,6 +1,6 @@
 // The chains Gully Security scans and scores. Keys are what the API takes in paths and scan inputs.
 
-export type SecurityChainKey = 'ethereum' | 'base' | 'arbitrum' | 'optimism' | 'polygon' | 'bnb' | 'avalanche' | 'gully'
+export type SecurityChainKey = 'ethereum' | 'base' | 'arbitrum' | 'optimism' | 'polygon' | 'bnb' | 'avalanche'
 
 export interface SecurityChain {
   key: SecurityChainKey
@@ -8,9 +8,6 @@ export interface SecurityChain {
   name: string
   testnet?: boolean
 }
-
-/** Gully Chain Testnet: chain id 485590, key `gully`. */
-export const GULLY_CHAIN_ID = 485590
 
 export const SECURITY_CHAINS: readonly SecurityChain[] = [
   { key: 'ethereum', chainId: 1, name: 'Ethereum' },
@@ -20,10 +17,9 @@ export const SECURITY_CHAINS: readonly SecurityChain[] = [
   { key: 'polygon', chainId: 137, name: 'Polygon' },
   { key: 'bnb', chainId: 56, name: 'BNB Chain' },
   { key: 'avalanche', chainId: 43114, name: 'Avalanche C-Chain' },
-  { key: 'gully', chainId: GULLY_CHAIN_ID, name: 'Gully Chain Testnet', testnet: true },
 ]
 
-/** A chain as callers name it: its key (`'gully'`), its id (`485590`) or the id as a string. */
+/** A chain as callers name it: its key (`'base'`), its id (`8453`) or the id as a string. */
 export type ChainRef = SecurityChainKey | number | string
 
 /** The supported chain for a key or id, or null. */

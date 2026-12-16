@@ -5,7 +5,7 @@
 // on a CDN).
 //
 // Attributes:
-//   chain        chain key or id: ethereum, base, arbitrum, optimism, polygon, bnb, avalanche, gully (or 485590)
+//   chain        chain key or id: ethereum, base, arbitrum, optimism, polygon, bnb, avalanche (or a chain id such as 8453)
 //   address      the contract address
 //   theme        dark (default) | light
 //   size         badge width in px, one of the kit's allowed sizes: 142 | 214 (default) | 285 | 356

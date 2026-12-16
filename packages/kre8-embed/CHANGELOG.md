@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Breaking: `GULLY_CHAIN_ID` (485590, retired) is replaced by `DEFAULT_CHAIN_ID` (Base 8453); a coin's `chainId` comes from the API row when it names one.
+
 ## 0.1.0 - 2026-10-30
 
 - First release of `@gullylabs/kre8-embed`.

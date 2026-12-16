@@ -1,7 +1,7 @@
 // Offline: fetch is a stub, so nothing leaves the machine.
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
-import { createHoldersClient, embedUrl, isMapOk, HoldersApiError } from '../src/holders'
+import { createHoldersClient, embedUrl, isMapOk, HoldersApiError, HOLDER_CHAINS } from '../src/holders'
 import { HolderMap } from '../src/holders-react'
 
 const TOKEN = '0x' + 'ab'.repeat(20)
@@ -74,8 +74,6 @@ test('<HolderMap> renders the embed iframe with the widget defaults and clamps h
   assert.match((HolderMap({ chain: 'nope' as any, token: TOKEN }) as any).props.children, /Holder Map/)
 })
 
-test('Gully Chain (485590) is a supported holder chain', async () => {
-  const c = createHoldersClient({ fetch: reply(200, { state: 'ok', nodes: [] }) })
-  await c.getMap('gully', TOKEN)
-  assert.equal(reply.last.url, `https://gullylabs.xyz/api/holders/gully/${TOKEN}`)
+test('the retired Gully Chain testnet (485590, key gully) is not a holder chain', () => {
+  assert.equal((HOLDER_CHAINS as readonly string[]).includes('gully'), false)
 })

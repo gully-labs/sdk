@@ -4,7 +4,7 @@ Gully Labs data clients and embeds in one package:
 
 | Entry | What it is |
 |---|---|
-| `@gullylabs/widgets/holders` | Typed client for the [Holder Map](https://holdermaps.xyz) API: who holds a token and how the biggest wallets are connected. Chains: `gully` (Gully Chain, 485590), `robinhood`, `bsc`, `base`, `hyperevm`, `solana`. |
+| `@gullylabs/widgets/holders` | Typed client for the [Holder Map](https://holdermaps.xyz) API: who holds a token and how the biggest wallets are connected. Chains: `robinhood`, `bsc`, `base`, `hyperevm`, `solana`. |
 | `@gullylabs/widgets/holders/react` | `<HolderMap>`: frames the live map. |
 | `@gullylabs/widgets/tracker` | Typed client for the [stock token tracker](https://gullylabs.xyz/tracker): every tokenised stock on Robinhood Chain and BNB Chain against its Chainlink fair price. |
 | `@gullylabs/widgets/widget` | Loader for the tracker widget (ticker, badge, table). React: `@gullylabs/widgets/widget/react`. |

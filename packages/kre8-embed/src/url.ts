@@ -2,7 +2,7 @@
  * Embed page URLs and kre8 links. The id rules are the kre8 app's: a coin is a 0x address, a track id is 8..24 URL-safe chars, video / short / live ids are
  * 1..64 URL-safe chars, a creator is a 0x address or a .gully handle.
  */
-import { GULLY_CHAIN_ID } from './origins'
+import { DEFAULT_CHAIN_ID } from './origins'
 
 export type EmbedKind = 'coin' | 'track' | 'video' | 'short' | 'live'
 export const EMBED_KINDS: readonly EmbedKind[] = ['coin', 'track', 'video', 'short', 'live']
@@ -113,4 +113,4 @@ export function backUrl(embedOrigin: string, creator: string): string {
 export const kitIconUrl = (embedOrigin: string) => `${embedOrigin}/embed/brand/kre8-icon-128.png`
 export const kitWordmarkUrl = (embedOrigin: string) => `${embedOrigin}/embed/brand/kre8-wordmark-128h.png`
 
-export { GULLY_CHAIN_ID }
+export { DEFAULT_CHAIN_ID }

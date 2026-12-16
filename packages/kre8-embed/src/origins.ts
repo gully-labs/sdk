@@ -7,8 +7,8 @@ export const DEFAULT_EMBED_ORIGIN = 'https://kre8.fun'
 
 export const ALLOWED_EMBED_ORIGINS: readonly string[] = ['https://kre8.fun', 'https://www.kre8.fun', 'https://app.gullychain.xyz']
 
-/** Gully Chain testnet, the only chain kre8 coins live on today. */
-export const GULLY_CHAIN_ID = 485590
+/** Chain stamped on a coin when the API row does not name one: Base (the retired Gully Chain testnet 485590 is gone). */
+export const DEFAULT_CHAIN_ID = 8453
 
 /** Public read-only APIs the data client talks to. */
 export const DEFAULT_INDEXER_URL = 'https://indexer.gullychain.xyz'

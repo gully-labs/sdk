@@ -11,7 +11,7 @@ const routes: Record<string, { status: number; body: unknown }> = {
   },
   [`https://indexer.gullychain.xyz/tokens/${COIN}/candles?tf=15m&interval=15m&limit=3`]: { status: 200, body: { tf: '15m', candles: [{ t: 3, o: 1, h: 1, l: 1, c: 1.5, v: 0 }, { t: 1, c: 1 }, { t: 2, c: 0 }, { time: 4, close: 2, volume: 3 }] } },
   'https://indexer.gullychain.xyz/tokens': { status: 200, body: { tokens: [{ address: COIN, symbol: 'FROG' }, { address: 'nope' }] } },
-  [`https://kre8.fun/embed/coin/${COIN}.json`]: { status: 200, body: { address: COIN, name: 'Frog Coin', symbol: 'FROG', priceUsd: 0.00123, marketCapUsd: 1230000, change24h: 4.2, spark: [1, 2, 'x', 1.5], chainId: 485590 } },
+  [`https://kre8.fun/embed/coin/${COIN}.json`]: { status: 200, body: { address: COIN, name: 'Frog Coin', symbol: 'FROG', priceUsd: 0.00123, marketCapUsd: 1230000, change24h: 4.2, spark: [1, 2, 'x', 1.5], chainId: 4663 } },
   'https://social.kre8.fun/v1/tracks/trk_12345678': {
     status: 200,
     body: { id: 'trk_12345678', owner: ALICE, title: 'First light', genre: 'Lo-fi', mood: null, description: '', cover: 'https://social.kre8.fun/m/abc.webp', audio: { file: 'x.mp3', durationMs: 184000, status: 'ready' }, peaks: [1, 2], plays: 12, tips: { count: 1, total: '1000000' }, createdAt: 1761000000, status: 'published' },
@@ -46,7 +46,7 @@ describe('createKre8Client', () => {
   it('coin: indexer /tokens/:addr parsed, nulls kept, icon through the Gully gateway', async () => {
     const coin = await c.coin(COIN.toUpperCase().replace('0X', '0x'))
     expect(calls[calls.length - 1]).toBe(`https://indexer.gullychain.xyz/tokens/${COIN}`)
-    expect(coin).toMatchObject({ chainId: 485590, address: COIN, name: 'Frog Coin', symbol: 'FROG', decimals: 18, source: 'gully-core', creator: ALICE, priceUsd: 0.00123, priceEth: 0.0000005, marketCapUsd: 1230000, fdvUsd: null, holders: 42, graduated: false, url: `https://kre8.fun/token/${COIN}` })
+    expect(coin).toMatchObject({ chainId: 8453, address: COIN, name: 'Frog Coin', symbol: 'FROG', decimals: 18, source: 'gully-core', creator: ALICE, priceUsd: 0.00123, priceEth: 0.0000005, marketCapUsd: 1230000, fdvUsd: null, holders: 42, graduated: false, url: `https://kre8.fun/token/${COIN}` })
     expect(coin!.change).toEqual({ m5: 0, h1: null, h6: 1.5, h24: 4.2 })
     expect(coin!.iconUrl).toBe('https://ipfs.gullylabs.xyz/ipfs/bafkreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy')
     expect(await c.coin('0x' + '99'.repeat(20))).toBeNull()
@@ -66,7 +66,7 @@ describe('createKre8Client', () => {
     const all = await c.coins()
     expect(all.length).toBe(1)
     expect(all[0]!.symbol).toBe('FROG')
-    expect(await c.coinCard(COIN)).toEqual({ address: COIN, name: 'Frog Coin', symbol: 'FROG', priceUsd: 0.00123, marketCapUsd: 1230000, change24h: 4.2, spark: [1, 2, 1.5], chainId: 485590 })
+    expect(await c.coinCard(COIN)).toEqual({ address: COIN, name: 'Frog Coin', symbol: 'FROG', priceUsd: 0.00123, marketCapUsd: 1230000, change24h: 4.2, spark: [1, 2, 1.5], chainId: 4663 })
   })
 
   it('tracks: public fields only, 451 (taken down) is null, plays series zero-filled rows kept', async () => {

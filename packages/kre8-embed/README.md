@@ -2,7 +2,7 @@
 
 Put kre8.fun on your own site: a Gully Chain coin card with a live sparkline, a track / video / Shorts / live player and a "Back this" button. Each card and player renders inside a sandboxed iframe served from kre8.fun, so your page never runs kre8 code, never holds a wallet or a session, and never moves money. Ships as web components, a React wrapper and a read-only data client.
 
-- `<kre8-coin-card coin="0x...">`: name, ticker, icon, price, market cap, 24h change and a 24h sparkline for a coin on Gully Chain (chain id 485590), refreshed every 30 seconds.
+- `<kre8-coin-card coin="0x...">`: name, ticker, icon, price, market cap, 24h change and a 24h sparkline for a kre8 coin, refreshed every 30 seconds.
 - `<kre8-player track="..." | video="..." | short="..." | live="...">`: the kre8 player with "Listen / Watch on kre8".
 - `<kre8-back-button creator="alice.gully">`: "Back this" opens the creator's kre8 page in a new tab.
 - `createKre8Client()`: raw public data (coins, candles, tracks, creators, profiles) for your own UI.
