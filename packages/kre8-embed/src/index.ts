@@ -5,7 +5,7 @@
  */
 export { BACK_BUTTON_TAG, COIN_CARD_TAG, defineKre8Embeds, Kre8BackButtonElement, Kre8CoinCardElement, Kre8PlayerElement, PLAYER_TAG } from './elements'
 export { createEmbedFrame, defaultTitle, IFRAME_REFERRER_POLICY, IFRAME_SANDBOX, openKre8, type FrameHandle, type FrameOptions } from './frame'
-export { ALLOWED_EMBED_ORIGINS, DEFAULT_EMBED_ORIGIN, DEFAULT_INDEXER_URL, DEFAULT_SOCIAL_URL, GULLY_CHAIN_ID, isDevOrigin, originOf, resolveEmbedOrigin, type EmbedOriginOptions } from './origins'
+export { ALLOWED_EMBED_ORIGINS, DEFAULT_EMBED_ORIGIN, DEFAULT_INDEXER_URL, DEFAULT_SOCIAL_URL, DEFAULT_CHAIN_ID, isDevOrigin, originOf, resolveEmbedOrigin, type EmbedOriginOptions } from './origins'
 export { acceptEmbedEvent, isSafeOpenHref, parseEmbedMessage, PROTOCOL_VERSION, type EmbedMessage, type MessageEventLike } from './protocol'
 export {
   backUrl,

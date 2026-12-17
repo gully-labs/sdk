@@ -7,10 +7,9 @@
  */
 
 /** The chains the Holder Map runs on. */
-/** `gully` is Gully Chain (testnet, chain id 485590). */
-export type HolderChain = 'gully' | 'robinhood' | 'bsc' | 'base' | 'hyperevm' | 'solana'
+export type HolderChain = 'robinhood' | 'bsc' | 'base' | 'hyperevm' | 'solana'
 
-export const HOLDER_CHAINS: readonly HolderChain[] = ['gully', 'robinhood', 'bsc', 'base', 'hyperevm', 'solana']
+export const HOLDER_CHAINS: readonly HolderChain[] = ['robinhood', 'bsc', 'base', 'hyperevm', 'solana']
 
 /** What a map was drawn for: a stock token the tracker follows, or any other token. */
 export type HolderMapKind = 'stock' | (string & {})

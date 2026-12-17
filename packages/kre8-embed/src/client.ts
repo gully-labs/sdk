@@ -11,7 +11,7 @@
  *
  * Every response is validated; a field the server did not send is null, never guessed.
  */
-import { DEFAULT_INDEXER_URL, DEFAULT_SOCIAL_URL, GULLY_CHAIN_ID, resolveEmbedOrigin, type EmbedOriginOptions } from './origins'
+import { DEFAULT_INDEXER_URL, DEFAULT_SOCIAL_URL, DEFAULT_CHAIN_ID, resolveEmbedOrigin, type EmbedOriginOptions } from './origins'
 import { isCoinAddress, isTrackId } from './url'
 
 export type FetchLike = (input: string, init?: { signal?: AbortSignal; headers?: Record<string, string> }) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>
@@ -152,7 +152,7 @@ export function parseCoin(j: unknown, appOrigin: string): Kre8Coin | null {
   const change = obj(t.change)
   const iconCid = str(t.iconCid)
   return {
-    chainId: GULLY_CHAIN_ID,
+    chainId: num(t.chainId) ?? DEFAULT_CHAIN_ID,
     address: a,
     name: typeof t.name === 'string' ? t.name.slice(0, 64) : '',
     symbol: typeof t.symbol === 'string' ? t.symbol.slice(0, 16) : '',
@@ -197,7 +197,7 @@ export function parseCoinCard(j: unknown): Kre8CoinCard {
     marketCapUsd: num(o.marketCapUsd),
     change24h: num(o.change24h),
     spark: arr(o.spark).map(num).filter((v): v is number => v !== null),
-    chainId: GULLY_CHAIN_ID,
+    chainId: num(o.chainId) ?? DEFAULT_CHAIN_ID,
   }
 }
 

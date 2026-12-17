@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Breaking: the retired Gully Chain testnet (485590, key `gully`) is no longer a supported chain; `GULLY_CHAIN_ID` is removed.
+
 ## 0.1.0 - 2026-10-30
 
 Initial release.

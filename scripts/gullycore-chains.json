@@ -10,13 +10,6 @@
       "status": "live"
     },
     {
-      "chainId": 485590,
-      "key": "gully-chain-testnet",
-      "name": "Gully Chain Testnet",
-      "kind": "testnet",
-      "status": "testnet"
-    },
-    {
       "chainId": 4663,
       "key": "robinhood",
       "name": "Robinhood Chain",

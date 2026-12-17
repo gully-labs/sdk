@@ -2,7 +2,7 @@
 
 Typed client for the [Gully Security](https://gullysecurity.xyz) API and the official "Secured by GullySecurity"
 badge as a web component (plus a React wrapper). Gully Security runs AI Security Scans of smart contracts on seven
-mainnets and Gully Chain (485590), publishes reports and computes the Gully Score, a 0 to 100 reading of how a
+mainnets, publishes reports and computes the Gully Score, a 0 to 100 reading of how a
 contract is controlled, built from public evidence only.
 
 No runtime dependencies. ESM and CommonJS. Node 20+ and modern browsers.
@@ -22,8 +22,8 @@ import { GullySecurity } from '@gullylabs/security'
 
 const gs = new GullySecurity()
 
-// The Gully Score of a contract on Gully Chain Testnet (chain id 485590, key "gully")
-const score = await gs.score(485590, '0x1234567890abcdef1234567890abcdef12345678')
+// The Gully Score of a contract on Base (chain id 8453, key "base")
+const score = await gs.score(8453, '0x1234567890abcdef1234567890abcdef12345678')
 console.log(score.score, score.grade, score.links.page)
 for (const c of score.components) console.log(c.label, c.available ? c.score : 'n/a', c.reason)
 
@@ -50,7 +50,7 @@ import { GullySecurity, isGullySecurityError } from '@gullylabs/security'
 
 const gs = new GullySecurity()
 try {
-  const { scan, setCookie } = await gs.startScan({ kind: 'address', chain: 'gully', address: '0x1234567890abcdef1234567890abcdef12345678' }, { expectPriceUsd: 0 })
+  const { scan, setCookie } = await gs.startScan({ kind: 'address', chain: 'base', address: '0x1234567890abcdef1234567890abcdef12345678' }, { expectPriceUsd: 0 })
   // In Node, gs.cookie now holds the visitor cookie from setCookie; keep it to read this scan again later.
   const done = await gs.waitForScan(scan.id, { onUpdate: (s) => console.log(s.status, s.progress?.pct) })
   if (done.status === 'done' && done.report) {
@@ -78,7 +78,7 @@ jsDelivr: `https://cdn.jsdelivr.net/npm/@gullylabs/security@0.1.0/assets`).
   import '@gullylabs/security/badge.js'   // defines <gully-security-badge>
 </script>
 
-<gully-security-badge chain="gully" address="0x1234567890abcdef1234567890abcdef12345678" theme="dark"></gully-security-badge>
+<gully-security-badge chain="base" address="0x1234567890abcdef1234567890abcdef12345678" theme="dark"></gully-security-badge>
 ```
 
 Or define it yourself with defaults for every badge on the page:
@@ -94,7 +94,7 @@ renders the badge and says "Not scanned yet".
 
 | Attribute | Values | Default |
 |---|---|---|
-| `chain` | `ethereum`, `base`, `arbitrum`, `optimism`, `polygon`, `bnb`, `avalanche`, `gully`, or a chain id (`485590`) | required |
+| `chain` | `ethereum`, `base`, `arbitrum`, `optimism`, `polygon`, `bnb`, `avalanche`, or a chain id (`8453`) | required |
 | `address` | the contract address | required |
 | `theme` | `dark`, `light` | `dark` |
 | `size` | badge width, one of the kit's sizes: `142`, `214`, `285`, `356` (285:80 ratio) | `214` |
@@ -111,9 +111,9 @@ React:
 ```tsx
 import { GullySecurityBadge, useGullyScore } from '@gullylabs/security/react'
 
-<GullySecurityBadge chain={485590} address="0x1234567890abcdef1234567890abcdef12345678" theme="light" size={285} />
+<GullySecurityBadge chain={8453} address="0x1234567890abcdef1234567890abcdef12345678" theme="light" size={285} />
 
-const { score, loading, error } = useGullyScore('gully', '0x1234567890abcdef1234567890abcdef12345678')
+const { score, loading, error } = useGullyScore('base', '0x1234567890abcdef1234567890abcdef12345678')
 ```
 
 ## API reference
@@ -152,19 +152,7 @@ Errors are `GullySecurityError` with `code` (the server's code such as `checkout
 `not-found`, `rate-limited`, `invalid-request`, `conflict`, `server-error`; client-side: `invalid-input`,
 `network`, `timeout`, `aborted`, `bad-response`), `status`, `body`, `quota` and `retryAfterSec`.
 
-Helpers: `SECURITY_CHAINS`, `GULLY_CHAIN_ID` (485590), `resolveChain(keyOrId)`, `isAddress(x)`.
-
-## Gully Chain
-
-Gully Chain Testnet is chain id 485590, key `gully`. It has no source verification service yet, so a scan there
-reads bytecode only (`mode: 'bytecode-only'`) and the Gully Score is built from on-chain reads; the API says so in
-each component's `reason`.
-
-```ts
-const gs = new GullySecurity()
-const { scan } = await gs.startScan({ kind: 'address', chain: 485590, address: '0x...' })
-const s = await gs.score('gully', '0x...')
-```
+Helpers: `SECURITY_CHAINS`, `resolveChain(keyOrId)`, `isAddress(x)`.
 
 ## Security notes
 

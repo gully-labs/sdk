@@ -260,7 +260,7 @@ export class GullySecurity {
 
   private chain(ref: ChainRef): SecurityChain {
     const c = resolveChain(ref)
-    if (!c) throw new GullySecurityError(`Unknown chain "${String(ref)}". Gully Security covers: ethereum, base, arbitrum, optimism, polygon, bnb, avalanche, gully (485590).`, { code: 'invalid-input' })
+    if (!c) throw new GullySecurityError(`Unknown chain "${String(ref)}". Gully Security covers: ethereum, base, arbitrum, optimism, polygon, bnb, avalanche.`, { code: 'invalid-input' })
     return c
   }
 

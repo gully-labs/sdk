@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { GullySecurity, GullySecurityError, GULLY_CHAIN_ID, isGullySecurityError, resolveChain, SECURITY_CHAINS } from '../src/index'
+import { GullySecurity, GullySecurityError, isGullySecurityError, resolveChain, SECURITY_CHAINS } from '../src/index'
 
 type Route = (url: URL, init: RequestInit) => { status?: number; body?: unknown; headers?: Record<string, string>; text?: string }
 
@@ -18,10 +18,12 @@ function stubFetch(route: Route) {
 const ADDR = '0x1234567890AbCdEf1234567890aBcDeF12345678'
 
 describe('chains', () => {
-  it('supports Gully Chain by key and id', () => {
-    expect(resolveChain('gully')?.chainId).toBe(GULLY_CHAIN_ID)
-    expect(resolveChain(485590)?.key).toBe('gully')
-    expect(resolveChain('485590')?.name).toBe('Gully Chain Testnet')
+  it('resolves a chain by key and id; the retired Gully Chain testnet is gone', () => {
+    expect(resolveChain('base')?.chainId).toBe(8453)
+    expect(resolveChain(8453)?.key).toBe('base')
+    expect(resolveChain('8453')?.name).toBe('Base')
+    expect(resolveChain('gully')).toBeNull()
+    expect(resolveChain(485590)).toBeNull()
     expect(resolveChain('solana')).toBeNull()
     expect(SECURITY_CHAINS.map((c) => c.key)).toContain('base')
   })
@@ -30,13 +32,13 @@ describe('chains', () => {
 describe('public reads', () => {
   it('lists and filters published reports', async () => {
     const reports = [
-      { id: 'sec_a', input: { kind: 'address', chain: 'gully', address: ADDR.toLowerCase() }, publishedAt: '2026-10-29T00:00:00Z', url: '/reports/sec_a', counts: { critical: 0, high: 1, medium: 0, low: 0, info: 2 } },
+      { id: 'sec_a', input: { kind: 'address', chain: 'base', address: ADDR.toLowerCase() }, publishedAt: '2026-10-29T00:00:00Z', url: '/reports/sec_a', counts: { critical: 0, high: 1, medium: 0, low: 0, info: 2 } },
       { id: 'sec_b', input: { kind: 'github', repo: 'o/r', commit: null, ref: 'HEAD' }, publishedAt: '2026-10-28T00:00:00Z', url: '/reports/sec_b' },
     ]
     const { fetch, calls } = stubFetch(() => ({ body: { reports } }))
     const c = new GullySecurity({ fetch })
     expect(await c.listReports()).toHaveLength(2)
-    const mine = await c.findReports(485590, ADDR)
+    const mine = await c.findReports(8453, ADDR)
     expect(mine.map((r) => r.id)).toEqual(['sec_a'])
     expect(calls[0].url.href).toBe('https://gullysecurity.xyz/api/security/reports')
     expect((calls[0].init.headers as Record<string, string>).accept).toBe('application/json')
@@ -82,14 +84,14 @@ describe('public reads', () => {
 })
 
 describe('Gully Score', () => {
-  it('reads a score on Gully Chain, lower-casing the address', async () => {
-    const { fetch, calls } = stubFetch(() => ({ body: { chainId: 485590, chainKey: 'gully', address: ADDR.toLowerCase(), score: 72, grade: 'Fair', stale: false } }))
+  it('reads a score on Base, lower-casing the address', async () => {
+    const { fetch, calls } = stubFetch(() => ({ body: { chainId: 8453, chainKey: 'base', address: ADDR.toLowerCase(), score: 72, grade: 'Fair', stale: false } }))
     const c = new GullySecurity({ fetch })
-    const s = await c.score('gully', ADDR)
+    const s = await c.score('base', ADDR)
     expect(s.score).toBe(72)
-    expect(calls[0].url.pathname).toBe(`/api/score/gully/${ADDR.toLowerCase()}`)
-    expect(c.scoreUrl(485590, ADDR)).toBe(`https://gullysecurity.xyz/score/gully/${ADDR.toLowerCase()}`)
-    expect(c.scoreBadgeUrl('gully', ADDR, { theme: 'dark' })).toBe(`https://gullysecurity.xyz/score/gully/${ADDR.toLowerCase()}/badge.svg?theme=dark`)
+    expect(calls[0].url.pathname).toBe(`/api/score/base/${ADDR.toLowerCase()}`)
+    expect(c.scoreUrl(8453, ADDR)).toBe(`https://gullysecurity.xyz/score/base/${ADDR.toLowerCase()}`)
+    expect(c.scoreBadgeUrl('base', ADDR, { theme: 'dark' })).toBe(`https://gullysecurity.xyz/score/base/${ADDR.toLowerCase()}/badge.svg?theme=dark`)
   })
 
   it('reads the index and methodology', async () => {
@@ -118,17 +120,17 @@ describe('Gully Score', () => {
 })
 
 describe('scans', () => {
-  it('starts an address scan on Gully Chain with the same-origin header and keeps the visitor cookie', async () => {
-    const { fetch, calls } = stubFetch(() => ({ status: 201, body: { scan: { id: 'sec_1', status: 'queued', input: { kind: 'address', chain: 'gully', address: ADDR.toLowerCase() } } }, headers: { 'set-cookie': 'gs_v=abc123; Path=/; HttpOnly' } }))
+  it('starts an address scan on Base with the same-origin header and keeps the visitor cookie', async () => {
+    const { fetch, calls } = stubFetch(() => ({ status: 201, body: { scan: { id: 'sec_1', status: 'queued', input: { kind: 'address', chain: 'base', address: ADDR.toLowerCase() } } }, headers: { 'set-cookie': 'gs_v=abc123; Path=/; HttpOnly' } }))
     const c = new GullySecurity({ fetch })
-    const r = await c.startScan({ kind: 'address', chain: 485590, address: ADDR }, { expectPriceUsd: 0 })
+    const r = await c.startScan({ kind: 'address', chain: 8453, address: ADDR }, { expectPriceUsd: 0 })
     expect(r.scan.id).toBe('sec_1')
     expect(r.duplicate).toBe(false)
     expect(r.setCookie).toMatch(/^gs_v=abc123/)
     const h = calls[0].init.headers as Record<string, string>
     expect(h['x-requested-with']).toBe('gully')
     expect(h['content-type']).toBe('application/json')
-    expect(JSON.parse(String(calls[0].init.body))).toEqual({ input: { kind: 'address', chain: 'gully', address: ADDR.toLowerCase() }, expect: { priceUsd: 0 } })
+    expect(JSON.parse(String(calls[0].init.body))).toEqual({ input: { kind: 'address', chain: 'base', address: ADDR.toLowerCase() }, expect: { priceUsd: 0 } })
     expect(c.cookie).toBe('gs_v=abc123')
     await c.getScan('sec_1')
     expect((calls[1].init.headers as Record<string, string>).cookie).toBe('gs_v=abc123')
