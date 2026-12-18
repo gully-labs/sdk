@@ -31,7 +31,7 @@ The Gully Labs packages on npm, all under the `@gullylabs` scope. Every package:
 
 | Package | What it is |
 |---|---|
-| [`@gullylabs/widgets`](packages/widgets) | Stock token tracker client, Holder Map client + `<HolderMap>` (Gully Chain included), the tracker widget + `<GullyWidget>`. Replaces `@gullylabs/tracker`, `@gullylabs/holders`, `@gullylabs/widget`. |
+| [`@gullylabs/widgets`](packages/widgets) | Stock token tracker client, Holder Map client + `<HolderMap>`, the tracker widget + `<GullyWidget>`, and the Morion chain definition with stealth and post-quantum account helpers (`/morion`, Morion: Soon). Replaces `@gullylabs/tracker`, `@gullylabs/holders`, `@gullylabs/widget`. |
 | [`@gullylabs/security`](packages/security) | Gully Security scan-a-token API client and the "Secured by Gully Security" badge web component. |
 | [`@gullylabs/kre8-embed`](packages/kre8-embed) | kre8.fun embeds: coin card, Drop / track player and "Back this" button as sandboxed-iframe web components with a React wrapper. |
 | [`@gullylabs/ads`](packages/ads) | Gully Ads publisher SDK (beta): ad slot component, signed serve requests, impression and click reporting. |
@@ -51,6 +51,22 @@ if (isMapOk(map)) console.log(map.summary.line)
 import { GullyWidget } from '@gullylabs/widgets/widget/react'
 
 export const Nvda = () => <GullyWidget type="badge" ticker="NVDA" chain="robinhood" />
+```
+
+## Morion (Soon)
+
+Morion testnet (chain 7878787) is not live yet. Its viem chain definition, a live check and the stealth / post-quantum helpers ship in `@gullylabs/widgets/morion`; see [packages/widgets](packages/widgets#morion-soon) and the docs draft [docs/morion/add-morion-to-your-app.md](docs/morion/add-morion-to-your-app.md).
+
+```ts
+import { morion, isMorionLive } from '@gullylabs/widgets/morion'
+```
+
+## Morion (Soon)
+
+Morion testnet (chain 7878787) is not live yet. Its viem chain definition, a live check and the stealth / post-quantum helpers ship in `@gullylabs/widgets/morion`; see [packages/widgets](packages/widgets#morion-soon) and the docs draft [docs/morion/add-morion-to-your-app.md](docs/morion/add-morion-to-your-app.md).
+
+```ts
+import { morion, isMorionLive } from '@gullylabs/widgets/morion'
 ```
 
 ## Develop

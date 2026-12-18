@@ -9,6 +9,9 @@ export default defineConfig({
     widget: 'src/widget.ts',
     'widget-react': 'src/widget-react.tsx',
     react: 'src/react.ts',
+    morion: 'src/morion/index.ts',
+    'morion-stealth': 'src/morion/stealth.ts',
+    'morion-pq': 'src/morion/pq.ts',
   },
   format: ['esm', 'cjs'],
   dts: true,
@@ -16,5 +19,5 @@ export default defineConfig({
   sourcemap: false,
   target: 'es2020',
   treeshake: true,
-  external: ['react', 'react/jsx-runtime'],
+  external: ['react', 'react/jsx-runtime', 'viem', /^viem\//, /^@noble\//],
 })

@@ -8,9 +8,10 @@ Gully Labs data clients and embeds in one package:
 | `@gullylabs/widgets/holders/react` | `<HolderMap>`: frames the live map. |
 | `@gullylabs/widgets/tracker` | Typed client for the [stock token tracker](https://gullylabs.xyz/tracker): every tokenised stock on Robinhood Chain and BNB Chain against its Chainlink fair price. |
 | `@gullylabs/widgets/widget` | Loader for the tracker widget (ticker, badge, table). React: `@gullylabs/widgets/widget/react`. |
+| `@gullylabs/widgets/morion` | **Morion (Soon, not live yet).** viem chain definition for Morion testnet (chain 7878787), status, `isMorionLive()` guard, faucet and bridge client interfaces. Helpers: `/morion/stealth` (ERC-5564 stealth receiving), `/morion/pq` (post-quantum hybrid accounts). |
 | `@gullylabs/widgets` | All three clients. `@gullylabs/widgets/react`: both components. |
 
-No runtime dependencies. ESM and CommonJS builds with TypeScript types. Works anywhere `fetch` exists: browsers, Node 20+, Bun, Deno, edge runtimes.
+No runtime dependencies (the Morion entries need `viem`, and `/morion/stealth` also `@noble/curves`, as peer dependencies). ESM and CommonJS builds with TypeScript types. Works anywhere `fetch` exists: browsers, Node 20+, Bun, Deno, edge runtimes.
 
 It replaces `@gullylabs/holders`, `@gullylabs/tracker` and `@gullylabs/widget` (same APIs; only the import path changes).
 
@@ -98,6 +99,40 @@ A price that cannot be read is `null`, never zero. Every failure is a `GullyApiE
 
 Self-hosting: copy `node_modules/@gullylabs/widgets/widget.js` to your site and pass its URL as the last argument of `mountWidget` (or `scriptSrc` on the React component).
 
+## Morion (Soon)
+
+Morion is the Gully Labs L3: an Arbitrum Orbit rollup on Arbitrum Sepolia, chain id 7878787. **The testnet is not live yet.** The RPC, explorer, faucet and bridge below are planned hosts; no request to them succeeds today, and no Morion contract address is published (`MORION_CONTRACTS` is empty until each contract is deployed). Testnet only.
+
+```sh
+npm install @gullylabs/widgets viem
+```
+
+```ts
+import { createPublicClient, http } from 'viem'
+import { morion, isMorionLive, MORION_STATUS } from '@gullylabs/widgets/morion'
+
+// MORION_STATUS === 'soon'. Ask the chain before using it:
+if (await isMorionLive()) {
+  const client = createPublicClient({ chain: morion, transport: http() })
+  console.log(await client.getBlockNumber())
+} else {
+  // show "Morion: Soon" instead
+}
+```
+
+| Export | What it is |
+|---|---|
+| `morion` (alias `morionTestnet`) | viem chain: id 7878787, "Morion Testnet", ETH, `testnet: true`, `sourceId` 421614 (Arbitrum Sepolia). `morion.custom.status` is `'soon'`, `morion.custom.planned` is `true`. |
+| `isMorionLive(opts?)` / `assertMorionLive(opts?)` | Asks the RPC for `eth_chainId`; true only when 7878787 answers. Never throws (`assert…` throws `MorionNotLiveError`). Pass `rpcUrls` for a local dev node. |
+| `MORION_CONTRACTS`, `morionContract(name)` | Contract addresses: empty until deploys; `morionContract` throws `MorionNotLiveError` for a missing one. |
+| `MORION_SERVICES` | rpc, explorer, faucet, bridge: all `'soon'`. |
+| `createMorionFaucetClient()`, `createMorionBridgeClient()` | Typed interfaces; every call rejects with `MorionNotLiveError` until the services exist. |
+| `morionAddChainParams()` | EIP-3085 `wallet_addEthereumChain` parameters (offer only after `isMorionLive()`). |
+
+**Stealth receiving** (`@gullylabs/widgets/morion/stealth`, ERC-5564 scheme 1 + ERC-6538 meta-addresses): `generateStealthKeys`, `deriveStealthKeysFromSignature`, `stealthMetaAddressOf`, `generateStealthAddress`, `checkStealthAnnouncement`, `computeStealthPrivateKey`, `matchAnnouncements`, and `scanAnnouncements` (refuses unless the client is on chain 7878787 and an announcer address is known). Stealth addresses hide who was paid, not how much.
+
+**Post-quantum accounts** (`@gullylabs/widgets/morion/pq`, HybridPQAccount on EntryPoint v0.7): `signHybrid` (ECDSA over EIP-191 ++ ML-DSA-44 over the raw hash, 2485 bytes), `signHybridUserOperation`, `getHybridUserOpHash`, `verifyHybridSignature`, `encodeCreateAccount`, `encodeExecute`, `encodeExecuteBatch`, `HYBRID_DUMMY_SIGNATURE`, the account and factory ABIs, and `getHybridAccountAddress` (guarded). Bring your own ML-DSA-44 signer (for example `@noble/post-quantum`, MIT). Only the account's own signatures gain ML-DSA; the sequencer, bridge and parent chain still use classic keys.
+
 ## Migrating from the old packages
 
 | Old | New |
@@ -112,5 +147,6 @@ Self-hosting: copy `node_modules/@gullylabs/widgets/widget.js` to your site and 
 
 - Integrate every Gully SDK in 5 minutes: https://docs.gullylabs.xyz/integrate and, for Gully Chain builders, https://docs.gullychain.xyz/sdks/
 - API reference: https://docs.gullylabs.xyz/api
+- Morion docs (Soon): https://docs.morionhq.xyz
 
 MIT. Built and run by [Gully Labs](https://gullylabs.xyz).

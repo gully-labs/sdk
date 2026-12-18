@@ -1,7 +1,7 @@
 {
   "name": "@gullylabs/widgets",
-  "version": "0.1.0",
-  "description": "Gully Labs data clients and embeds in one package: the stock token tracker client, the Holder Map client and React frame (Gully Chain included), and the tracker widget (ticker, badge, table).",
+  "version": "0.2.0",
+  "description": "Gully Labs data clients and embeds in one package: the stock token tracker client, the Holder Map client and React frame, the tracker widget (ticker, badge, table), and the Morion testnet chain definition with stealth and post-quantum account helpers (Morion: soon, not live yet).",
   "license": "MIT",
   "author": "Gully Labs",
   "type": "module",
@@ -79,6 +79,36 @@
         "default": "./dist/react.cjs"
       }
     },
+    "./morion": {
+      "import": {
+        "types": "./dist/morion.d.ts",
+        "default": "./dist/morion.js"
+      },
+      "require": {
+        "types": "./dist/morion.d.cts",
+        "default": "./dist/morion.cjs"
+      }
+    },
+    "./morion/stealth": {
+      "import": {
+        "types": "./dist/morion-stealth.d.ts",
+        "default": "./dist/morion-stealth.js"
+      },
+      "require": {
+        "types": "./dist/morion-stealth.d.cts",
+        "default": "./dist/morion-stealth.cjs"
+      }
+    },
+    "./morion/pq": {
+      "import": {
+        "types": "./dist/morion-pq.d.ts",
+        "default": "./dist/morion-pq.js"
+      },
+      "require": {
+        "types": "./dist/morion-pq.d.cts",
+        "default": "./dist/morion-pq.cjs"
+      }
+    },
     "./widget.js": "./widget.js",
     "./package.json": "./package.json"
   },
@@ -101,6 +131,15 @@
       ],
       "react": [
         "./dist/react.d.ts"
+      ],
+      "morion": [
+        "./dist/morion.d.ts"
+      ],
+      "morion/stealth": [
+        "./dist/morion-stealth.d.ts"
+      ],
+      "morion/pq": [
+        "./dist/morion-pq.d.ts"
       ]
     }
   },
@@ -123,18 +162,29 @@
   "peerDependenciesMeta": {
     "react": {
       "optional": true
+    },
+    "viem": {
+      "optional": true
+    },
+    "@noble/curves": {
+      "optional": true
     }
   },
   "keywords": [
     "gully labs",
-    "gully chain",
     "holder map",
     "token holders",
     "tokenized stocks",
     "chainlink",
     "widget",
     "embed",
-    "react"
+    "react",
+    "morion",
+    "viem",
+    "erc-5564",
+    "erc-4337",
+    "ml-dsa",
+    "post-quantum"
   ],
   "homepage": "https://docs.gullylabs.xyz/integrate",
   "bugs": {
@@ -156,11 +206,14 @@
     "prepack": "npm run build"
   },
   "devDependencies": {
+    "@noble/curves": "1.9.7",
+    "@noble/post-quantum": "0.4.1",
     "@types/node": "22.19.5",
     "@types/react": "19.2.2",
     "react": "19.2.0",
     "tsup": "9.0.0",
     "typescript": "5.9.3",
+    "viem": "2.58.13",
     "vitest": "4.1.12"
   }
 }
