@@ -25,6 +25,10 @@ jobs:
         with:
           node-version: 22
       - run: npm install --ignore-scripts --no-audit --no-fund
+      # @gullylabs/ads re-exports the workspace package @swoopads/sdk, whose types come from its dist/: build it first
+      - if: matrix.pkg == 'ads'
+        run: npm run build -w @swoopads/sdk
+        working-directory: .
       - run: npm run typecheck --if-present
       - run: npm test
       - run: npm run build
