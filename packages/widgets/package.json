@@ -1,6 +1,6 @@
 {
   "name": "@gullylabs/widgets",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Gully Labs data clients and embeds in one package: the stock token tracker client, the Holder Map client and React frame, the tracker widget (ticker, badge, table), and the Morion testnet chain definition with stealth and post-quantum account helpers (Morion: soon, not live yet).",
   "license": "MIT",
   "author": "Gully Labs",
