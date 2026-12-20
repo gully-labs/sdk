@@ -102,7 +102,7 @@ describe('createKre8Client', () => {
   })
 
   it('non-404 failures surface as Kre8ApiError', async () => {
-    const failing = createKre8Client({ fetch: async () => ({ ok: false, status: 503, json: async () => ({}) }) })
+    const failing = createKre8Client({ indexerUrl: 'https://indexer.example', fetch: async () => ({ ok: false, status: 503, json: async () => ({}) }) })
     await expect(failing.coin(COIN)).rejects.toBeInstanceOf(Kre8ApiError)
     await expect(failing.coin(COIN)).rejects.toMatchObject({ status: 503 })
   })
