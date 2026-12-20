@@ -26,15 +26,16 @@ document.body.insertAdjacentHTML(
 
 ## What you can do
 
-- Web components and a React wrapper (`@kre8fun/embed/react`) that frame kre8's own embed pages
+- A coin card with live price, market cap, 24h change and sparkline, framed from kre8.fun
+- Web components and a React wrapper (`@kre8fun/embed/react`)
 - A one-way message protocol checked by origin and nonce: your page never runs kre8 code or holds a wallet
 - Read public profile numbers from a server with `createKre8Client()`
 - Read a coin card's numbers as JSON from `kre8.fun/embed/coin/<address>.json`
 
 ### Coming soon
 
-- The framed pages on kre8.fun: the coin card and the track, video, Short and live players
-- The creator pages the Back button opens
+- Music, video, Shorts and live streams to play in `<kre8-player>`
+- The creator and coin pages that the Back button and the card's links open
 - A public coin indexer for `coin()`, `coins()` and `candles()`
 
 Docs: [docs.kre8.fun/embeds](https://docs.kre8.fun/embeds/)
@@ -60,12 +61,13 @@ kre8 is opening with token launches and profiles. This is what each part of the 
 | `https://kre8.fun/embed/bridge.js`, `player.js`, the kit icon PNG | Live |
 | `https://kre8.fun/embed/coin/<address>.json` | Live; answers 404 for a coin kre8 does not list |
 | Social API reads (`profile`, `creator`, `track`, ...) on `https://social.kre8.fun` | Live, from a server |
-| Framed pages `https://kre8.fun/embed/<kind>/<id>` (coin card, players) | Soon |
+| Coin card page `https://kre8.fun/embed/coin/<address>` | Live; shows "This coin is not on kre8." for a coin kre8 does not list |
+| Player pages `https://kre8.fun/embed/<track, video, short or live>/<id>` | The pages answer; music, video and live are Soon, so there is nothing to play yet |
 | Creator and coin pages the links open (`/@name`, `/address/<0x>`, `/token/<0x>`) | Soon |
 | A public coin indexer | Soon; pass your own `indexerUrl` |
 
-Until the framed pages are served, `<kre8-coin-card>` and `<kre8-player>` stay on their loading state and no `kre8-ready`
-event fires. Nothing in the package needs to change when they open.
+An item kre8 does not have shows its own short message inside the frame and fires `kre8-error`. Nothing in the package
+needs to change as more of kre8 opens.
 
 ## Use it
 
@@ -134,10 +136,10 @@ Attributes shared by every element:
 | `coin` | yes | The coin's address (`0x` + 40 hex). |
 | `title` | no | The iframe's accessible title (default "Coin on kre8"). |
 
-Page: `https://kre8.fun/embed/coin/<address>` (Soon). The card is 100% wide (designed for 320 to 480 px), resizes itself
+Page: `https://kre8.fun/embed/coin/<address>`. The card is 100% wide (designed for 320 to 480 px), resizes itself
 to its content and refreshes price, market cap, 24h change and the sparkline every 30 seconds from
-`/embed/coin/<address>.json`. The "Trade on kre8" button opens the coin page in a new tab. Unknown coins show "This coin
-is not on kre8."
+`/embed/coin/<address>.json`. The "Trade on kre8" button opens the coin page in a new tab (that page is Soon). Unknown
+coins show "This coin is not on kre8."
 
 ### `<kre8-player>`
 
@@ -150,8 +152,8 @@ is not on kre8."
 | `title` | no | The iframe's accessible title. |
 | `drop` | reserved | Setting `drop` renders "Drops are not on kre8 yet" and loads nothing. It is reserved so a later version can use it without a breaking change. |
 
-Set exactly one of `track`, `video`, `short`, `live`. Pages: `https://kre8.fun/embed/<kind>/<id>` (Soon: music, video and
-live open after token launches and profiles). A members-only or paid title does not play in an embed: the player says so
+Set exactly one of `track`, `video`, `short`, `live`. Pages: `https://kre8.fun/embed/<kind>/<id>`. Music, video and live
+are Soon: they open after token launches and profiles, and until then an id shows "This is no longer available." A members-only or paid title does not play in an embed: the player says so
 and sends people to kre8.
 
 ### `<kre8-back-button>`
