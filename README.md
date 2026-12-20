@@ -55,7 +55,7 @@ export const Nvda = () => <GullyWidget type="badge" ticker="NVDA" chain="robinho
 
 ## Morion (Soon)
 
-Morion testnet (chain 7878787) is not live yet. Its viem chain definition, a live check and the stealth / post-quantum helpers ship in `@gullylabs/widgets/morion`; see [packages/widgets](packages/widgets#morion-soon) and the docs draft [docs/morion/add-morion-to-your-app.md](docs/morion/add-morion-to-your-app.md).
+Morion testnet (chain 7878787) answers on its public RPC since 2026-12-19; its explorer, faucet and bridge are not open yet. Its viem chain definition, a live check and the stealth / post-quantum helpers ship in `@gullylabs/widgets/morion`; see [packages/widgets](packages/widgets#morion-testnet) and the docs draft [docs/morion/add-morion-to-your-app.md](docs/morion/add-morion-to-your-app.md).
 
 ```ts
 import { morion, isMorionLive } from '@gullylabs/widgets/morion'
@@ -63,7 +63,7 @@ import { morion, isMorionLive } from '@gullylabs/widgets/morion'
 
 ## Morion (Soon)
 
-Morion testnet (chain 7878787) is not live yet. Its viem chain definition, a live check and the stealth / post-quantum helpers ship in `@gullylabs/widgets/morion`; see [packages/widgets](packages/widgets#morion-soon) and the docs draft [docs/morion/add-morion-to-your-app.md](docs/morion/add-morion-to-your-app.md).
+Morion testnet (chain 7878787) answers on its public RPC since 2026-12-19; its explorer, faucet and bridge are not open yet. Its viem chain definition, a live check and the stealth / post-quantum helpers ship in `@gullylabs/widgets/morion`; see [packages/widgets](packages/widgets#morion-testnet) and the docs draft [docs/morion/add-morion-to-your-app.md](docs/morion/add-morion-to-your-app.md).
 
 ```ts
 import { morion, isMorionLive } from '@gullylabs/widgets/morion'

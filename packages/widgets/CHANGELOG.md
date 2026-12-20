@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 - 2026-12-19
+
+- Morion testnet is live on its public RPC: `morion` / `morionTestnet` now point at `https://rpc.railhaus.xyz/gullychain/evm/7878787` (through Railhaus; no key, 25 requests a second per visitor, no WebSocket). `MORION_STATUS` and `morion.custom.status` are `'testnet'`, `morion.custom.planned` is `false`, `MORION_SERVICES.rpc` is `'testnet'`.
+- Breaking: the two planned RPC hosts of 0.2.0 are gone (they never answered). `MORION_EXPLORER_URL` is `null` and the chain object and `morionAddChainParams()` carry no block explorer until one is open. Explorer, faucet and bridge stay `'soon'`; `MORION_CONTRACTS` stays empty.
+- New `MORION_TESTNET_PAGE_URL` (https://morionhq.xyz/testnet/): network details, addresses and examples on one page.
+
 ## 0.2.0 - 2026-12-18
 
 - Breaking: Holder Map no longer lists the retired Gully Chain testnet (`gully`, 485590).

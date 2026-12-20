@@ -2,9 +2,10 @@
  * Morion: chain definition and status (@gullylabs/widgets/morion).
  *
  * Morion is the Gully Labs Arbitrum Orbit L3 (rollup mode) on Arbitrum Sepolia, chain id 7878787.
- * STATUS: SOON. The testnet does not exist yet: no RPC answers, no explorer, no contracts. Every URL below is the
- * PLANNED host. Call `isMorionLive()` (or `assertMorionLive()`) before you send anything; it asks the RPC for its
- * chain id and only says yes when 7878787 answers.
+ * STATUS: TESTNET. The public RPC answers since 2026-12-19 (through Railhaus, no key, 25 requests a second per
+ * visitor, no WebSocket). The explorer, faucet and bridge are not open yet (see MORION_SERVICES) and no product
+ * contract address is published. Testnet: it may be reset. `isMorionLive()` asks the RPC for its chain id and only
+ * says yes when 7878787 answers.
  *
  * Needs `viem` (peer dependency) for `defineChain`.
  */
@@ -18,20 +19,20 @@ export const MORION_PARENT_CHAIN_ID = 421614 as const
 
 /** Lifecycle of Morion as a whole. Moves to 'testnet' only when the chain answers on its public RPC. */
 export type MorionStatus = 'soon' | 'testnet'
-export const MORION_STATUS: MorionStatus = 'soon'
+export const MORION_STATUS: MorionStatus = 'testnet'
 
-/** Planned public endpoints. None of them is serving yet. */
-export const MORION_RPC_URLS = [
-  'https://rpc.gullyrpc.xyz/morion/evm/7878787',
-  'https://rpc.morionhq.xyz',
-] as const
-export const MORION_EXPLORER_URL = 'https://explorer.morionhq.xyz'
+/** The public RPC (live). Source: the Morion testnet record, https://morionhq.xyz/testnet/ */
+export const MORION_RPC_URLS = ['https://rpc.railhaus.xyz/gullychain/evm/7878787'] as const
+/** The block explorer is not open yet: null until it is, never a planned host. */
+export const MORION_EXPLORER_URL: string | null = null
+/** Everything a developer needs, on one page. */
+export const MORION_TESTNET_PAGE_URL = 'https://morionhq.xyz/testnet/'
 export const MORION_DOCS_URL = 'https://docs.morionhq.xyz'
 
 /** Extra metadata carried in viem's `chain.custom`. */
 export type MorionChainMeta = {
   status: MorionStatus
-  /** true until the testnet exists: every endpoint is a planned host */
+  /** false since the public RPC answers (2026-12-19) */
   planned: boolean
   parentChainId: typeof MORION_PARENT_CHAIN_ID
   stack: 'arbitrum-orbit-l3-rollup'
@@ -43,25 +44,22 @@ export type MorionChain = Chain & {
   id: typeof MORION_CHAIN_ID
   testnet: true
   sourceId: typeof MORION_PARENT_CHAIN_ID
-  blockExplorers: { default: { name: string; url: string; apiUrl?: string } }
   custom: MorionChainMeta
 }
 
 /**
- * The viem chain object for Morion testnet. Safe to import and pass to `createPublicClient` today, but no request will
- * succeed until the chain exists: check `isMorionLive()` first.
+ * The viem chain object for Morion testnet. It carries no block explorer until one is open.
  */
 export const morion: MorionChain = defineChain({
   id: MORION_CHAIN_ID,
   name: 'Morion Testnet',
   nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   rpcUrls: { default: { http: [...MORION_RPC_URLS] } },
-  blockExplorers: { default: { name: 'Morion Explorer', url: MORION_EXPLORER_URL } },
   testnet: true,
   sourceId: MORION_PARENT_CHAIN_ID,
   custom: {
     status: MORION_STATUS,
-    planned: true,
+    planned: false,
     parentChainId: MORION_PARENT_CHAIN_ID,
     stack: 'arbitrum-orbit-l3-rollup',
     docs: MORION_DOCS_URL,
@@ -86,10 +84,10 @@ export type MorionContractName =
   | 'multicall3'
 export const MORION_CONTRACTS: Readonly<Partial<Record<MorionContractName, Address>>> = Object.freeze({})
 
-/** Services around the chain. All 'soon' until each one exists. */
+/** Services around the chain. Each one is 'soon' until it is open. */
 export type MorionServiceName = 'rpc' | 'explorer' | 'faucet' | 'bridge'
 export const MORION_SERVICES: Readonly<Record<MorionServiceName, MorionStatus>> = Object.freeze({
-  rpc: 'soon',
+  rpc: 'testnet',
   explorer: 'soon',
   faucet: 'soon',
   bridge: 'soon',
@@ -97,7 +95,7 @@ export const MORION_SERVICES: Readonly<Record<MorionServiceName, MorionStatus>> 
 
 export class MorionNotLiveError extends Error {
   readonly code = 'MORION_NOT_LIVE'
-  constructor(message = 'Morion testnet is not live yet (status: soon). See https://docs.morionhq.xyz') {
+  constructor(message = 'Morion testnet did not answer on its RPC. See https://morionhq.xyz/testnet/') {
     super(message)
     this.name = 'MorionNotLiveError'
   }
@@ -111,7 +109,7 @@ export function morionContract(name: MorionContractName): Address {
 }
 
 export interface IsLiveOptions {
-  /** RPC URLs to try, in order. Default: the planned public RPCs. A local dev node with chain id 7878787 works too. */
+  /** RPC URLs to try, in order. Default: the public RPC. A local dev node with chain id 7878787 works too. */
   rpcUrls?: readonly string[]
   /** per-URL timeout, default 4000 ms */
   timeoutMs?: number
@@ -153,13 +151,13 @@ export async function assertMorionLive(opts: IsLiveOptions = {}): Promise<void> 
   if (!(await isMorionLive(opts))) throw new MorionNotLiveError()
 }
 
-/** EIP-3085 `wallet_addEthereumChain` parameters. Only offer this to users after `isMorionLive()` is true. */
+/** EIP-3085 `wallet_addEthereumChain` parameters. No block explorer is listed until one is open. */
 export function morionAddChainParams(rpcUrls: readonly string[] = MORION_RPC_URLS) {
   return {
     chainId: MORION_CHAIN_ID_HEX,
     chainName: 'Morion Testnet',
-    nativeCurrency: { name: 'Test Ether', symbol: 'ETH', decimals: 18 },
+    nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
     rpcUrls: [...rpcUrls],
-    blockExplorerUrls: [MORION_EXPLORER_URL],
+    ...(MORION_EXPLORER_URL ? { blockExplorerUrls: [MORION_EXPLORER_URL] } : {}),
   }
 }

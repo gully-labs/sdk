@@ -40,8 +40,9 @@ export const RECOVERY_DELAY_SECONDS = 7 * 24 * 60 * 60
 /** Canonical ERC-4337 EntryPoint v0.7 (same address on every chain that has it; NOT deployed on Morion yet). */
 export const ENTRY_POINT_V07: Address = entryPoint07Address
 /**
- * Planned native ML-DSA-44 precompile (EIP-8355 draft address 0x12) in Morion's own Nitro build. Not live: until it is,
- * accounts use the Stylus verifier contract (address filled after deploy).
+ * Native ML-DSA-44 precompile (EIP-8355, a standard that is not final, address 0x12) in Morion's own Nitro build. It
+ * answers on the testnet since 2026-12-19 (input: public key 1312 bytes, signature 2420 bytes, then the message; returns
+ * 32 bytes, 1 or 0). The hybrid account and its factory are not deployed yet (MORION_CONTRACTS is empty).
  */
 export const MLDSA44_PRECOMPILE_PLANNED: Address = '0x0000000000000000000000000000000000000012'
 

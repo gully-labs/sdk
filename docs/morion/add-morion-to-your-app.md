@@ -1,14 +1,14 @@
 ---
 title: Add Morion to your app
-status: Planned
+status: Testnet
 target: docs.morionhq.xyz/build/add-morion
-note: DRAFT. Publish with the "Planned" badge until the Morion testnet answers on its public RPC; switch the badge to "Testnet" in the release that flips Morion live (TESTNET-READINESS step T18).
+note: The public RPC answers since 2026-12-19. Explorer, faucet and bridge are not open yet. One page with everything: https://morionhq.xyz/testnet/
 ---
 
 # Add Morion to your app
 
-> **Planned.** Morion testnet is not live yet. The chain definition below is ready so you can wire your app now; it
-> will not connect until the testnet is up. Check with `isMorionLive()` before you show Morion to users.
+> **Testnet.** Morion answers on its public RPC. It is a testnet and may be reset. The explorer, faucet and bridge
+> are not open yet. Check with `isMorionLive()` before you show Morion to users.
 
 Morion is an Arbitrum Orbit L3 (rollup mode) that settles on Arbitrum Sepolia.
 
@@ -18,9 +18,8 @@ Morion is an Arbitrum Orbit L3 (rollup mode) that settles on Arbitrum Sepolia.
 | Name | Morion Testnet |
 | Currency | ETH (test ETH, no value) |
 | Parent chain | Arbitrum Sepolia (421614) |
-| RPC (planned) | `https://rpc.gullyrpc.xyz/morion/evm/7878787`, `https://rpc.morionhq.xyz` |
-| Explorer (planned) | `https://explorer.morionhq.xyz` |
-| Faucet, bridge | Soon |
+| RPC | `https://rpc.railhaus.xyz/gullychain/evm/7878787` (no key, 25 requests a second per visitor, no WebSocket) |
+| Explorer, faucet, bridge | Soon |
 
 ## 1. Install
 
@@ -35,16 +34,16 @@ import { createPublicClient, http } from 'viem'
 import { morion, isMorionLive } from '@gullylabs/widgets/morion'
 
 export async function morionClient() {
-  if (!(await isMorionLive())) return null // show "Morion: Soon"
+  if (!(await isMorionLive())) return null // show "Morion: not connected"
   return createPublicClient({ chain: morion, transport: http() })
 }
 ```
 
-`isMorionLive()` sends one `eth_chainId` request to each planned RPC and returns `true` only when one answers
+`isMorionLive()` sends one `eth_chainId` request to the public RPC and returns `true` only when one answers
 7878787. It never throws. `assertMorionLive()` does the same and throws `MorionNotLiveError` (code
 `MORION_NOT_LIVE`).
 
-`morion.custom.status` is `'soon'` today. It becomes `'testnet'` in the SDK release that follows the launch.
+`morion.custom.status` is `'testnet'` since @gullylabs/widgets 0.3.0.
 
 ## 3. Add Morion to a wallet
 

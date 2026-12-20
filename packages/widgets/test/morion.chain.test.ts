@@ -4,6 +4,7 @@ import {
   MORION_CHAIN_ID,
   MORION_CHAIN_ID_HEX,
   MORION_CONTRACTS,
+  MORION_EXPLORER_URL,
   MORION_RPC_URLS,
   MORION_SERVICES,
   MORION_STATUS,
@@ -23,7 +24,7 @@ const rpcAnswer = (result: unknown, ok = true) =>
   vi.fn(async () => ({ ok, json: async () => ({ jsonrpc: '2.0', id: 1, result }) }) as unknown as Response)
 
 describe('Morion chain definition', () => {
-  it('is a viem chain with the planned endpoints', () => {
+  it('is a viem chain with the public RPC and no explorer until one is open', () => {
     const asViemChain: Chain = morion
     expect(asViemChain.id).toBe(7878787)
     expectTypeOf(morion.id).toEqualTypeOf<7878787>()
@@ -33,21 +34,21 @@ describe('Morion chain definition', () => {
     expect(morion.testnet).toBe(true)
     expect(morion.nativeCurrency).toEqual({ name: 'Ether', symbol: 'ETH', decimals: 18 })
     expect(morion.sourceId).toBe(421614)
-    expect(morion.rpcUrls.default.http).toEqual([
-      'https://rpc.gullyrpc.xyz/morion/evm/7878787',
-      'https://rpc.morionhq.xyz',
-    ])
-    expect(morion.blockExplorers.default.url).toBe('https://explorer.morionhq.xyz')
+    expect(morion.rpcUrls.default.http).toEqual(['https://rpc.railhaus.xyz/gullychain/evm/7878787'])
+    expect(morion.blockExplorers).toBeUndefined()
+    expect(MORION_EXPLORER_URL).toBeNull()
+    // no retired host, no planned host
+    expect(JSON.stringify(morion)).not.toMatch(/gullyrpc|rpc\.morionhq|explorer\.morionhq/)
     expect(morionTestnet).toBe(morion)
   })
 
-  it('says it is not live: status soon, planned endpoints, every service soon', () => {
+  it('says what is live: status testnet, RPC on, explorer, faucet and bridge still soon', () => {
     const meta: MorionChainMeta = morion.custom
-    expect(MORION_STATUS).toBe('soon')
-    expect(meta.status).toBe('soon')
-    expect(meta.planned).toBe(true)
+    expect(MORION_STATUS).toBe('testnet')
+    expect(meta.status).toBe('testnet')
+    expect(meta.planned).toBe(false)
     expect(meta.parentChainId).toBe(421614)
-    expect(Object.values(MORION_SERVICES).every((s) => s === 'soon')).toBe(true)
+    expect(MORION_SERVICES).toEqual({ rpc: 'testnet', explorer: 'soon', faucet: 'soon', bridge: 'soon' })
   })
 
   it('has no contract addresses before deploys, and asking for one throws MorionNotLiveError', () => {
@@ -56,13 +57,15 @@ describe('Morion chain definition', () => {
     expect(() => morionContract('stealthPay')).toThrow(MorionNotLiveError)
   })
 
-  it('add-chain params use the hex id and the planned explorer', () => {
-    expect(morionAddChainParams()).toMatchObject({
+  it('add-chain params use the hex id, the public RPC and no explorer until one is open', () => {
+    const p = morionAddChainParams()
+    expect(p).toEqual({
       chainId: '0x783883',
       chainName: 'Morion Testnet',
+      nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
       rpcUrls: [...MORION_RPC_URLS],
-      blockExplorerUrls: ['https://explorer.morionhq.xyz'],
     })
+    expect('blockExplorerUrls' in p).toBe(false)
   })
 })
 
@@ -82,13 +85,14 @@ describe('isMorionLive (not-live guard)', () => {
     expect(await isMorionLive({ fetch: vi.fn(async () => Promise.reject(new Error('ENOTFOUND'))) })).toBe(false)
   })
 
-  it('tries every planned RPC in order', async () => {
+  it('tries every RPC it is given, in order', async () => {
+    const rpcUrls = ['http://one.invalid', 'http://two.invalid']
     const fetch = vi.fn(async (url: string) => {
-      if (url === MORION_RPC_URLS[0]) throw new Error('down')
+      if (url === rpcUrls[0]) throw new Error('down')
       return { ok: true, json: async () => ({ result: '0x783883' }) } as unknown as Response
     })
-    expect(await isMorionLive({ fetch: fetch as unknown as typeof globalThis.fetch })).toBe(true)
-    expect(fetch.mock.calls.map((c) => c[0])).toEqual([...MORION_RPC_URLS])
+    expect(await isMorionLive({ fetch: fetch as unknown as typeof globalThis.fetch, rpcUrls })).toBe(true)
+    expect(fetch.mock.calls.map((c) => c[0])).toEqual(rpcUrls)
   })
 
   it('times out instead of hanging', async () => {
