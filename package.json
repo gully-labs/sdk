@@ -11,6 +11,7 @@
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "pack:dry": "npm publish --dry-run --workspaces --access public",
-    "release": "npm publish --workspaces --access public"
+    "release": "npm publish --workspaces --access public",
+    "test:domains": "npm run build && npm run test:domains --workspaces --if-present"
   }
 }
