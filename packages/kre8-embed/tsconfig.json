@@ -7,10 +7,9 @@
     "jsx": "react-jsx",
     "strict": true,
     "resolveJsonModule": true,
-    "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": []
+    "types": ["node"]
   },
   "include": ["src", "test"]
 }

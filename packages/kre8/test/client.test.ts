@@ -5,12 +5,12 @@ const COIN = '0x' + 'c0'.repeat(20)
 const ALICE = '0x' + 'a1'.repeat(20)
 
 const routes: Record<string, { status: number; body: unknown }> = {
-  [`https://indexer.gullychain.xyz/tokens/${COIN}`]: {
+  [`https://indexer.example/tokens/${COIN}`]: {
     status: 200,
     body: { head: { block: 10 }, token: { address: COIN, symbol: 'FROG', name: 'Frog Coin', decimals: 18, source: 'gully-core', creator: ALICE, launchedAt: 1761000000, priceUsd: 0.00123, priceEth: '0.0000005', marketCapUsd: 1230000, fdvUsd: null, liquidityUsd: 5000, volume24hUsd: 100, holders: 42, change: { m5: 0, h1: null, h6: 1.5, h24: 4.2 }, iconCid: 'bafkreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy', graduated: false } },
   },
-  [`https://indexer.gullychain.xyz/tokens/${COIN}/candles?tf=15m&interval=15m&limit=3`]: { status: 200, body: { tf: '15m', candles: [{ t: 3, o: 1, h: 1, l: 1, c: 1.5, v: 0 }, { t: 1, c: 1 }, { t: 2, c: 0 }, { time: 4, close: 2, volume: 3 }] } },
-  'https://indexer.gullychain.xyz/tokens': { status: 200, body: { tokens: [{ address: COIN, symbol: 'FROG' }, { address: 'nope' }] } },
+  [`https://indexer.example/tokens/${COIN}/candles?tf=15m&interval=15m&limit=3`]: { status: 200, body: { tf: '15m', candles: [{ t: 3, o: 1, h: 1, l: 1, c: 1.5, v: 0 }, { t: 1, c: 1 }, { t: 2, c: 0 }, { time: 4, close: 2, volume: 3 }] } },
+  'https://indexer.example/tokens': { status: 200, body: { tokens: [{ address: COIN, symbol: 'FROG' }, { address: 'nope' }] } },
   [`https://kre8.fun/embed/coin/${COIN}.json`]: { status: 200, body: { address: COIN, name: 'Frog Coin', symbol: 'FROG', priceUsd: 0.00123, marketCapUsd: 1230000, change24h: 4.2, spark: [1, 2, 'x', 1.5], chainId: 4663 } },
   'https://social.kre8.fun/v1/tracks/trk_12345678': {
     status: 200,
@@ -32,10 +32,10 @@ const stubFetch: FetchLike = async (url) => {
 }
 
 describe('createKre8Client', () => {
-  const c = createKre8Client({ fetch: stubFetch })
+  const c = createKre8Client({ fetch: stubFetch, indexerUrl: 'https://indexer.example/' })
 
   it('uses the public defaults and validates options', () => {
-    expect(c.indexerUrl).toBe('https://indexer.gullychain.xyz')
+    expect(c.indexerUrl).toBe('https://indexer.example')
     expect(c.socialUrl).toBe('https://social.kre8.fun')
     expect(c.appOrigin).toBe('https://kre8.fun')
     expect(() => createKre8Client({ indexerUrl: 'ftp://x' })).toThrow(/indexerUrl/)
@@ -43,15 +43,29 @@ describe('createKre8Client', () => {
     expect(createKre8Client({ devOrigin: 'http://localhost:4361', fetch: stubFetch }).appOrigin).toBe('http://localhost:4361')
   })
 
-  it('coin: indexer /tokens/:addr parsed, nulls kept, icon through the Gully gateway', async () => {
+  it('has no default coin indexer: coin, coins and candles throw until indexerUrl is given', async () => {
+    const bare = createKre8Client({ fetch: stubFetch })
+    const before = calls.length
+    expect(bare.indexerUrl).toBeNull()
+    await expect(bare.coin(COIN)).rejects.toThrow(/indexerUrl/)
+    await expect(bare.coins()).rejects.toThrow(/indexerUrl/)
+    await expect(bare.candles(COIN)).rejects.toThrow(/indexerUrl/)
+    expect(calls.length).toBe(before)
+    // the coin card and the social API need no indexer
+    expect((await bare.coinCard(COIN))!.symbol).toBe('FROG')
+    expect((await bare.profile(ALICE))!.followers).toBe(10)
+  })
+
+  it('coin: indexer /tokens/:addr parsed, nulls kept, chain never assumed, icon through the IPFS gateway', async () => {
     const coin = await c.coin(COIN.toUpperCase().replace('0X', '0x'))
-    expect(calls[calls.length - 1]).toBe(`https://indexer.gullychain.xyz/tokens/${COIN}`)
-    expect(coin).toMatchObject({ chainId: 8453, address: COIN, name: 'Frog Coin', symbol: 'FROG', decimals: 18, source: 'gully-core', creator: ALICE, priceUsd: 0.00123, priceEth: 0.0000005, marketCapUsd: 1230000, fdvUsd: null, holders: 42, graduated: false, url: `https://kre8.fun/token/${COIN}` })
+    expect(calls[calls.length - 1]).toBe(`https://indexer.example/tokens/${COIN}`)
+    expect(coin).toMatchObject({ chainId: null, address: COIN, name: 'Frog Coin', symbol: 'FROG', decimals: 18, source: 'gully-core', creator: ALICE, priceUsd: 0.00123, priceEth: 0.0000005, marketCapUsd: 1230000, fdvUsd: null, holders: 42, graduated: false, url: `https://kre8.fun/token/${COIN}` })
     expect(coin!.change).toEqual({ m5: 0, h1: null, h6: 1.5, h24: 4.2 })
     expect(coin!.iconUrl).toBe('https://ipfs.gullylabs.xyz/ipfs/bafkreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy')
     expect(await c.coin('0x' + '99'.repeat(20))).toBeNull()
     await expect(c.coin('frog')).rejects.toThrow(/0x address/)
     expect(parseCoin({ token: { address: 'nope' } }, 'https://kre8.fun')).toBeNull()
+    expect(parseCoin({ token: { address: COIN, chainId: 8453 } }, 'https://kre8.fun')!.chainId).toBe(8453)
   })
 
   it('candles: sorted, zero closes dropped, both field spellings', async () => {
@@ -66,7 +80,7 @@ describe('createKre8Client', () => {
     const all = await c.coins()
     expect(all.length).toBe(1)
     expect(all[0]!.symbol).toBe('FROG')
-    expect(await c.coinCard(COIN)).toEqual({ address: COIN, name: 'Frog Coin', symbol: 'FROG', priceUsd: 0.00123, marketCapUsd: 1230000, change24h: 4.2, spark: [1, 2, 1.5], chainId: 4663 })
+    expect(await c.coinCard(COIN)).toEqual({ address: COIN, name: 'Frog Coin', symbol: 'FROG', priceUsd: 0.00123, marketCapUsd: 1230000, change24h: 4.2, spark: [1, 2, 1.5] })
   })
 
   it('tracks: public fields only, 451 (taken down) is null, plays series zero-filled rows kept', async () => {
@@ -88,7 +102,7 @@ describe('createKre8Client', () => {
   })
 
   it('non-404 failures surface as Kre8ApiError', async () => {
-    const failing = createKre8Client({ fetch: async () => ({ ok: false, status: 503, json: async () => ({}) }) })
+    const failing = createKre8Client({ indexerUrl: 'https://indexer.example', fetch: async () => ({ ok: false, status: 503, json: async () => ({}) }) })
     await expect(failing.coin(COIN)).rejects.toBeInstanceOf(Kre8ApiError)
     await expect(failing.coin(COIN)).rejects.toMatchObject({ status: 503 })
   })

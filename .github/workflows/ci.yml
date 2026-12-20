@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pkg: [widgets, security, kre8-embed, ads]
+        pkg: [widgets, security, kre8, kre8-embed, ads]
     defaults:
       run:
         working-directory: packages/${{ matrix.pkg }}
@@ -28,6 +28,10 @@ jobs:
       # @gullylabs/ads re-exports the workspace package @swoopads/sdk, whose types come from its dist/: build it first
       - if: matrix.pkg == 'ads'
         run: npm run build -w @swoopads/sdk
+        working-directory: .
+      # @gullylabs/kre8-embed re-exports the workspace package @kre8fun/embed in the same way
+      - if: matrix.pkg == 'kre8-embed'
+        run: npm run build -w @kre8fun/embed
         working-directory: .
       - run: npm run typecheck --if-present
       - run: npm test
