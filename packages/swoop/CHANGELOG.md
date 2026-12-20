@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Package links come from the Gully Labs registry; the package is checked by the domain gate before every pack.
+
 ## 0.2.0 - 2026-11-25 (not published)
 
 - The ad rules (owner rule 2026-11-25, https://docs.swoopads.xyz/ad-rules/), the same as the hosted tag 1.1.0:

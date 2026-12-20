@@ -36,14 +36,14 @@ The Gully Labs packages on npm, all under the `@gullylabs` scope. Every package:
 | [`@gullylabs/kre8-embed`](packages/kre8-embed) | kre8.fun embeds: coin card, Drop / track player and "Back this" button as sandboxed-iframe web components with a React wrapper. |
 | [`@gullylabs/ads`](packages/ads) | Gully Ads publisher SDK (beta): ad slot component, signed serve requests, impression and click reporting. |
 
-Integrate in 5 minutes: https://docs.gullylabs.xyz/integrate (Gully Labs) and https://docs.gullychain.xyz/sdks/ (Gully Chain builders).
+Integrate in 5 minutes: https://docs.gullylabs.xyz/integrate
 
 ## Quick start
 
 ```ts
 import { createHoldersClient, isMapOk } from '@gullylabs/widgets/holders'
 
-const map = await createHoldersClient().getMap('gully', '0x...') // Gully Chain, no key needed
+const map = await createHoldersClient().getMap('base', '0x...') // Base, no key needed
 if (isMapOk(map)) console.log(map.summary.line)
 ```
 
