@@ -54,7 +54,7 @@ describe('<kre8-coin-card>', () => {
     const ph = root.querySelector('.ph')!
     expect(ph.querySelector('img')!.src).toBe('https://kre8.fun/embed/brand/kre8-icon-128.png')
     expect(ph.textContent).toContain('Loading from kre8')
-    expect(root.querySelector('style')!.textContent).toContain('--k8-yellow:#FFE81A')
+    expect(root.querySelector('style')!.textContent).toContain('--k8-accent:#4C63FF')
   })
 
   it('handles ready / resize / open / error from the exact origin and nonce only', async () => {

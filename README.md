@@ -33,7 +33,7 @@ The Gully Labs packages on npm, all under the `@gullylabs` scope. Every package:
 |---|---|
 | [`@gullylabs/widgets`](packages/widgets) | Stock token tracker client, Holder Map client + `<HolderMap>`, the tracker widget + `<GullyWidget>`, and the Morion chain definition with stealth and post-quantum account helpers (`/morion`, Morion: Soon). Replaces `@gullylabs/tracker`, `@gullylabs/holders`, `@gullylabs/widget`. |
 | [`@gullylabs/security`](packages/security) | Gully Security scan-a-token API client and the "Secured by Gully Security" badge web component. |
-| [`@gullylabs/kre8-embed`](packages/kre8-embed) | kre8.fun embeds: coin card, Drop / track player and "Back this" button as sandboxed-iframe web components with a React wrapper. |
+| [`@kre8fun/embed`](packages/kre8) | kre8 embeds: coin card, player and "Back this" button as sandboxed-iframe web components, with a React wrapper and a read-only data client. The framed pages are Soon. The old name `@gullylabs/kre8-embed` ([packages/kre8-embed](packages/kre8-embed)) re-exports it. |
 | [`@gullylabs/ads`](packages/ads) | Gully Ads publisher SDK (beta): ad slot component, signed serve requests, impression and click reporting. |
 
 Integrate in 5 minutes: https://docs.gullylabs.xyz/integrate

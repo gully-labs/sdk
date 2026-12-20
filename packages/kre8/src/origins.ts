@@ -1,17 +1,13 @@
 /**
- * Which origins an embed may be loaded from. The embed pages live on the kre8 app host (kre8.fun; app.gullychain.xyz is
- * the older alias of the same app). A host page can pick one of these or,
- * explicitly, a development origin (http://localhost:<port>, http://127.0.0.1:<port> or any https origin). Nothing else.
+ * Which origins an embed may be loaded from: kre8's own site and app hosts (https://kre8.fun, https://app.kre8.fun).
+ * A host page can pick one of these or, explicitly, a development origin (http://localhost:<port>,
+ * http://127.0.0.1:<port> or any https origin). Nothing else.
  */
 export const DEFAULT_EMBED_ORIGIN = 'https://kre8.fun'
 
-export const ALLOWED_EMBED_ORIGINS: readonly string[] = ['https://kre8.fun', 'https://www.kre8.fun', 'https://app.gullychain.xyz']
+export const ALLOWED_EMBED_ORIGINS: readonly string[] = ['https://kre8.fun', 'https://app.kre8.fun']
 
-/** Chain stamped on a coin when the API row does not name one: Base (the retired Gully Chain testnet 485590 is gone). */
-export const DEFAULT_CHAIN_ID = 8453
-
-/** Public read-only APIs the data client talks to. */
-export const DEFAULT_INDEXER_URL = 'https://indexer.gullychain.xyz'
+/** The public read-only kre8 social API the data client talks to. There is no default coin indexer: pass `indexerUrl`. */
 export const DEFAULT_SOCIAL_URL = 'https://social.kre8.fun'
 
 /** The origin part of a URL string, or null when it is not an absolute http(s) URL. Pure. */

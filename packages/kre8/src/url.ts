@@ -2,8 +2,6 @@
  * Embed page URLs and kre8 links. The id rules are the kre8 app's: a coin is a 0x address, a track id is 8..24 URL-safe chars, video / short / live ids are
  * 1..64 URL-safe chars, a creator is a 0x address or a .gully handle.
  */
-import { DEFAULT_CHAIN_ID } from './origins'
-
 export type EmbedKind = 'coin' | 'track' | 'video' | 'short' | 'live'
 export const EMBED_KINDS: readonly EmbedKind[] = ['coin', 'track', 'video', 'short', 'live']
 
@@ -98,7 +96,7 @@ export function coinUrl(embedOrigin: string, address: string): string {
 
 /**
  * The kre8 page where a creator can be backed: `/@<handle>` for a .gully name, `/address/<0x>` for a wallet
- * on kre8.fun. Every money action (tips, memberships, coins) happens there, signed in on kre8,
+ * on the embed origin. Anything that needs a sign-in or moves money happens there, signed in on kre8,
  * never on the host page. Pure.
  */
 export function backUrl(embedOrigin: string, creator: string): string {
@@ -109,8 +107,6 @@ export function backUrl(embedOrigin: string, creator: string): string {
   throw new Error('kre8-embed: creator must be a 0x address or a .gully handle')
 }
 
-/** The kre8 kit logo files served byte-identical from the app host. */
+/** The kre8 kit logo files, served byte-identical from the embed origin. */
 export const kitIconUrl = (embedOrigin: string) => `${embedOrigin}/embed/brand/kre8-icon-128.png`
 export const kitWordmarkUrl = (embedOrigin: string) => `${embedOrigin}/embed/brand/kre8-wordmark-128h.png`
-
-export { DEFAULT_CHAIN_ID }

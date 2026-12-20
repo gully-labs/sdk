@@ -1,8 +1,8 @@
 /**
- * The web components. Each has a Shadow DOM styled with the kre8 Night Stage tokens (GRAPHICS/kre8_brand_kit
- * code/tokens.css): bg #0A0D14, surface #0E1420, line #1E2634, text #F4EDDD, yellow #FFE81A only as a fill with ink
- * #0B0F18 on it, Poppins display, Manrope body, IBM Plex Mono for labels. The loading state shows the kit icon PNG
- * served byte-identical from kre8.fun (/embed/brand/kre8-icon-128.png); nothing is redrawn.
+ * The web components. Each has a Shadow DOM styled with the same kre8 kit tokens the embed pages on kre8.fun use:
+ * bg #0D0F12, surface #14171B, line #2D333B, text #EEF0F4, accent #4C63FF only as a fill with white on it, links
+ * #8F9CFF, Poppins display, Manrope body, IBM Plex Mono for labels. The loading state shows the kit icon PNG served
+ * byte-identical from kre8.fun (/embed/brand/kre8-icon-128.png); nothing is redrawn.
  *
  *   <kre8-coin-card coin="0x..."></kre8-coin-card>
  *   <kre8-player track="..."></kre8-player>   (or video / short / live; drop is reserved, see README)
@@ -22,7 +22,7 @@ export const BACK_BUTTON_TAG = 'kre8-back-button'
 /** SSR-safe base: in Node there is no HTMLElement, so the class is only a shell until it runs in a browser. */
 const HostBase: typeof HTMLElement = typeof HTMLElement === 'undefined' ? (class {} as unknown as typeof HTMLElement) : HTMLElement
 
-const TOKENS = `:host{--k8-bg:#0A0D14;--k8-surface:#0E1420;--k8-surface2:#131A28;--k8-line:#1E2634;--k8-text:#F4EDDD;--k8-text2:#B9BFCC;--k8-text3:#6E7688;--k8-yellow:#FFE81A;--k8-ink:#0B0F18;--k8-down:#D8705F;--k8-r-card:19px;--k8-r-pill:999px;--k8-font-sans:"Manrope",system-ui,sans-serif;--k8-font-display:"Poppins",var(--k8-font-sans);--k8-font-mono:"IBM Plex Mono",ui-monospace,monospace;display:block;max-width:100%;color:var(--k8-text);font-family:var(--k8-font-sans)}
+const TOKENS = `:host{--k8-bg:#0D0F12;--k8-surface:#14171B;--k8-surface2:#1B1F24;--k8-line:#2D333B;--k8-text:#EEF0F4;--k8-text2:#AEB6C2;--k8-text3:#8890A0;--k8-accent:#4C63FF;--k8-on-accent:#FFFFFF;--k8-link:#8F9CFF;--k8-down:#D8705F;--k8-r-card:19px;--k8-r-pill:999px;--k8-font-sans:"Manrope",system-ui,sans-serif;--k8-font-display:"Poppins",var(--k8-font-sans);--k8-font-mono:"IBM Plex Mono",ui-monospace,monospace;display:block;max-width:100%;color:var(--k8-text);font-family:var(--k8-font-sans)}
 :host([hidden]){display:none}
 *{box-sizing:border-box}
 .wrap{position:relative;border-radius:var(--k8-r-card);overflow:hidden;background:var(--k8-bg)}
@@ -31,12 +31,12 @@ iframe{display:block;border:0;width:100%}
 .ph img{width:40px;height:40px;border-radius:12px}
 .ph.off{opacity:0;pointer-events:none}
 .ph.err{color:var(--k8-text2);text-transform:none;letter-spacing:0;font:500 13px/1.4 var(--k8-font-sans);padding:16px;text-align:center}
-.ph.err a{color:var(--k8-yellow);font-weight:700;text-decoration:none}
+.ph.err a{color:var(--k8-link);font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.ph{transition:none}}`
 
 const BUTTON_CSS = `${TOKENS}
 :host{display:inline-block}
-button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--k8-r-pill);background:var(--k8-yellow);color:var(--k8-ink);font:700 14px/1 var(--k8-font-sans);cursor:pointer;position:relative;overflow:hidden;white-space:nowrap}
+button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--k8-r-pill);background:var(--k8-accent);color:var(--k8-on-accent);font:700 14px/1 var(--k8-font-sans);cursor:pointer;position:relative;overflow:hidden;white-space:nowrap}
 button img{width:18px;height:18px;border-radius:5px}
 button .arrow{display:inline-block;transition:transform .2s cubic-bezier(.2,.9,.25,1.15)}
 button:hover .arrow{transform:translateX(4px)}
@@ -168,11 +168,11 @@ abstract class Kre8FrameElement extends HostBase {
   }
 }
 
-/** `<kre8-coin-card coin="0x...">`: a Gully Chain coin's name, ticker, icon, price, market cap, 24h change and 24h sparkline. */
+/** `<kre8-coin-card coin="0x...">`: a kre8 coin's name, ticker, icon, price, market cap, 24h change and 24h sparkline. */
 export class Kre8CoinCardElement extends Kre8FrameElement {
   protected target() {
     const coin = this.getAttribute('coin')
-    if (!coin) return { error: 'Set coin="0x..." (a Gully Chain coin address).' }
+    if (!coin) return { error: 'Set coin="0x..." (the coin address).' }
     if (!isValidEmbedId('coin', coin)) return { error: 'coin must be a 0x address.' }
     return { kind: 'coin' as const, id: coin }
   }

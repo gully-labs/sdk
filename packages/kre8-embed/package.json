@@ -1,7 +1,7 @@
 {
   "name": "@gullylabs/kre8-embed",
-  "version": "0.1.0",
-  "description": "Embeddable kre8.fun web components for any site: a Gully Chain coin card with a live sparkline, a track / video / Shorts / live player and a Back this button, each rendered in a sandboxed iframe served from kre8.fun. React wrapper and a read-only public data client included.",
+  "version": "0.2.0",
+  "description": "Renamed to @kre8fun/embed (kre8). This package re-exports it so existing imports keep working; use @kre8fun/embed in new code.",
   "license": "MIT",
   "author": "Gully Labs",
   "type": "module",
@@ -100,29 +100,6 @@
       "optional": true
     }
   },
-  "keywords": [
-    "kre8",
-    "kre8.fun",
-    "gully chain",
-    "gully labs",
-    "embed",
-    "web components",
-    "iframe",
-    "coin card",
-    "sparkline",
-    "music player",
-    "creator",
-    "react"
-  ],
-  "homepage": "https://docs.gullychain.xyz/sdks/",
-  "bugs": {
-    "url": "https://github.com/gully-labs/sdk/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/gully-labs/sdk.git",
-    "directory": "packages/kre8-embed"
-  },
   "publishConfig": {
     "access": "public"
   },
@@ -130,16 +107,34 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "prepack": "npm run build"
+    "prepack": "npm run build && node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg .",
+    "test:domains": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg ."
   },
   "devDependencies": {
+    "@types/node": "22.19.5",
     "@types/react": "19.2.2",
-    "@types/react-dom": "19.2.2",
     "jsdom": "27.0.1",
     "react": "19.2.0",
-    "react-dom": "19.2.0",
     "tsup": "9.0.0",
     "typescript": "5.9.3",
     "vitest": "4.1.12"
+  },
+  "dependencies": {
+    "@kre8fun/embed": "^0.2.0"
+  },
+  "keywords": [
+    "kre8",
+    "kre8.fun",
+    "embed",
+    "renamed"
+  ],
+  "homepage": "https://docs.kre8.fun/embeds/",
+  "bugs": {
+    "url": "https://github.com/gully-labs/sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gully-labs/sdk.git",
+    "directory": "packages/kre8-embed"
   }
 }
