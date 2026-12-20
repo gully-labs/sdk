@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - not published yet
+
+- Docs: the retired docs.gullychain.xyz link is gone.
 
 - Breaking: the retired Gully Chain testnet (485590, key `gully`) is no longer a supported chain; `GULLY_CHAIN_ID` is removed.
 

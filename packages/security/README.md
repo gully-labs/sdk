@@ -167,7 +167,6 @@ Helpers: `SECURITY_CHAINS`, `resolveChain(keyOrId)`, `isAddress(x)`.
 ## Links
 
 - Gully Security: https://gullysecurity.xyz (sample report at /sample, methodology at /score)
-- SDK docs: https://docs.gullychain.xyz/sdks/
 - Integrate with Gully Labs: https://docs.gullylabs.xyz/integrate
 - Issues: https://github.com/gully-labs/sdk/issues
 

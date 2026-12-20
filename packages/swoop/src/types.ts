@@ -37,7 +37,7 @@ export interface ServeQuery {
   slot: AdSlotName
   page?: string
   topic?: string
-  /** wallet, Gully ID or `channel:<id>`; pays the creator share */
+  /** wallet, Oriden account or `channel:<id>`; pays the creator share */
   creator?: string
   content?: string
   member?: boolean

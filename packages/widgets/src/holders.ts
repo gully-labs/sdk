@@ -253,7 +253,7 @@ export function createHoldersClient(options: HoldersClientOptions = {}) {
 
   return {
     /**
-     * The Holder Map of a token. `chain` is a chain key (gully, robinhood, bsc, base, hyperevm, solana) and `token` an
+     * The Holder Map of a token. `chain` is a chain key (robinhood, bsc, base, hyperevm, solana) and `token` an
      * address, or a ticker the tracker follows. Resolves with the server's answer even when the map could not be
      * drawn (check `state`, or use `isMapOk`). Throws HoldersApiError on a rate limit, a bad request or no answer.
      */

@@ -21,17 +21,17 @@ It replaces `@gullylabs/holders`, `@gullylabs/tracker` and `@gullylabs/widget` (
 npm install @gullylabs/widgets
 ```
 
-1. Read the holders of a Gully Chain token (no key needed):
+1. Read the holders of a token on Base (no key needed):
 
 ```ts
 import { createHoldersClient, isMapOk } from '@gullylabs/widgets/holders'
 
 const holders = createHoldersClient() // { apiKey } raises the rate limit
-const map = await holders.getMap('gully', '0x9665E20624F3a896067d75e51645e7E73FC35c48')
+const map = await holders.getMap('base', '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913') // USDC on Base
 if (isMapOk(map)) console.log(map.summary.line)
 else console.log(map.state, map.reason) // 'unavailable' | 'not-found' | 'busy' | 'error'
 
-holders.cardUrl('gully', '0x...') // 1200 x 630 share card PNG for og:image
+holders.cardUrl('base', '0x...') // 1200 x 630 share card PNG for og:image
 ```
 
 2. Show the map in a React app:
@@ -145,7 +145,7 @@ if (await isMorionLive()) {
 
 ## Links
 
-- Integrate every Gully SDK in 5 minutes: https://docs.gullylabs.xyz/integrate and, for Gully Chain builders, https://docs.gullychain.xyz/sdks/
+- Integrate every Gully SDK in 5 minutes: https://docs.gullylabs.xyz/integrate
 - API reference: https://docs.gullylabs.xyz/api
 - Morion docs (Soon): https://docs.morionhq.xyz
 
