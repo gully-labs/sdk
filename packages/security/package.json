@@ -1,6 +1,6 @@
 {
   "name": "@gullylabs/security",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Typed client for the Gully Security API (AI Security Scans, published reports, Gully Score) and the official Secured by GullySecurity badge web component.",
   "license": "MIT",
   "author": "Gully Labs",
