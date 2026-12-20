@@ -1,6 +1,6 @@
 {
   "name": "@gullylabs/security",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Typed client for the Gully Security API (AI Security Scans, published reports, Gully Score) and the official Secured by GullySecurity badge web component.",
   "license": "MIT",
   "author": "Gully Labs",
@@ -109,7 +109,8 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "prepack": "npm run build"
+    "prepack": "npm run build && node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg .",
+    "test:domains": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg ."
   },
   "peerDependencies": {
     "react": ">=18"

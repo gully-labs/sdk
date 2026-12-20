@@ -1,9 +1,13 @@
 # Changelog
 
-## 0.2.0 - not published yet
+## 0.2.1
 
-- Docs: the retired docs.gullychain.xyz link is gone.
-- Breaking: the retired Gully Chain testnet (485590, key `gully`) is no longer a supported chain; `GULLY_CHAIN_ID` is removed.
+- Package links point at the current hosts; the package is checked by the domain gate before every pack.
+
+## 0.2.0
+
+- Docs: the retired chain's docs link is gone.
+- Breaking: the retired testnet 485590 (key `gully`) is no longer a supported chain; `GULLY_CHAIN_ID` is removed.
 
 ## 0.1.0 - 2026-10-30
 
@@ -17,4 +21,4 @@ Initial release.
   `@gullylabs/security/badge.js`) showing the official "Secured by GullySecurity" badge from the brand kit,
   linking to the contract's published report or Gully Score page, with an optional status caption.
 - React wrapper `@gullylabs/security/react`: `GullySecurityBadge`, `useGullyScore`.
-- Gully Chain Testnet (485590, key `gully`) supported everywhere the API supports it.
+- Testnet 485590 (key `gully`, since retired) supported everywhere the API supports it.

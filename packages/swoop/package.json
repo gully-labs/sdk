@@ -1,6 +1,6 @@
 {
   "name": "@swoopads/sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Swoop Ads SDK for creators: one-line sponsor units (banner, text, native) with no backend and no cookies, the <swoop-ad-slot> web component, a React wrapper and a server helper that signs serve requests. Formerly @gullylabs/ads.",
   "license": "MIT",
   "author": "Gully Labs",
@@ -115,7 +115,8 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "prepack": "npm run build"
+    "prepack": "npm run build && node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg .",
+    "test:domains": "node ../../scripts/domain-sweep.mjs --rules ../../scripts/domain-rules.json --pkg ."
   },
   "devDependencies": {
     "@types/node": "22.19.5",
