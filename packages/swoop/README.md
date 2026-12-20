@@ -4,7 +4,7 @@ Formerly `@gullylabs/ads`. The Swoop Ads SDK for creators' sites and apps: Swoop
 Creators earn from what they make; sponsors pay to be seen next to it. Everything is counted in USD, with no cookies and
 no trackers.
 
-> **Early preview on the Gully Chain testnet.** Sponsor units stay hidden until sponsors run. Nothing here is real money yet.
+> **Live with real money: sponsors pay and creators are paid in USDC on Base.** Sponsor units stay hidden until sponsors run.
 > This package is built from source in the repo and is not on npm until the owner publishes it (2FA).
 
 ```sh
@@ -183,7 +183,7 @@ API's CORS allow-list to include your origin and the `X-Gully-*` headers. Until 
 | `base-url` | `baseUrl` | | API origin, default `https://offers.kre8.fun` |
 | `page` | `page` | `page` | page type slug (`watch`, `listen`, `home`, ...) |
 | `topic` | `topic` | `topic` | topic slug; topic-targeted campaigns need it |
-| `creator` | `creator` | `creator` | wallet, Gully ID or `channel:<id>`; pays the creator's share |
+| `creator` | `creator` | `creator` | wallet, Oriden account or `channel:<id>`; pays the creator's share |
 | `content` | `content` | `content` | video / track / stream id |
 | `content-price` | `contentPrice` | `contentPrice` | `free \| members \| rent \| collectors \| ppv`; media slots only fill on `free` |
 | `duration-sec` | `durationSec` | `durationSec` | hosting video length (mid-roll needs > 600) |
@@ -211,7 +211,7 @@ The element always requests `n=1`. Events bubble as `gully-ad:fill`, `gully-ad:e
   `{ serve, kind: "click" }` for custom renderers; `complete(ad)` / `skip(ad)` exist for media.
 - **Hide / Report.** `POST /v1/ads/hide { serve }` and `POST /v1/ads/report { serve, reason, details? }`
   (reasons: `misleading | scam | offensive | sexual | illegal | wrong_label | too_loud | other`). Pass the viewer's
-  Gully ID bearer token (`token` option) to hide for good instead of for the day.
+  Oriden bearer token (`token` option) to hide for good instead of for the day.
 
 ## Client API
 
@@ -231,9 +231,9 @@ await ads.slots() // slot definitions, media numbers, report reasons, price floo
 
 ## Links
 
-- SDK docs: https://docs.gullychain.xyz/sdks/
+- SDK docs: https://docs.swoopads.xyz/sdk/
 - Integrate with Gully Labs: https://docs.gullylabs.xyz/integrate
-- Gully Ads dashboard (advertisers, creators): https://offers.kre8.fun/ads/
+- Swoop Ads app (advertisers, creators): https://app.swoopads.xyz/
 - Source and issues: https://github.com/gully-labs/sdk
 
 MIT. Built and run by Gully Labs.

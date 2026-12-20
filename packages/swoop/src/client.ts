@@ -22,7 +22,7 @@ export interface GullyAdsOptions {
   getSignedServe?: GetSignedServe
   /** your endpoint: POST { query } -> SignedServe JSON (what `createServeSigner` returns) */
   signUrl?: string
-  /** Gully ID bearer token of the signed-in viewer (hide / report only, like the app) */
+  /** Oriden bearer token of the signed-in viewer (hide / report only, like the app) */
   token?: string | (() => string | null | undefined)
   fetch?: typeof fetch
 }
@@ -137,7 +137,7 @@ export class GullyAds {
     return this.track(ad, 'skip')
   }
 
-  /** POST /v1/ads/hide: hides the campaign for this viewer (for good when a Gully ID token is set). */
+  /** POST /v1/ads/hide: hides the campaign for this viewer (for good when an Oriden token is set). */
   async hide(ad: AdCreative | string): Promise<{ hidden: boolean; note: string }> {
     const serve = typeof ad === 'string' ? ad : ad.serve
     const url = (typeof ad === 'string' ? undefined : ad.beacons?.hide) ?? `${this.baseUrl}/v1/ads/hide`
