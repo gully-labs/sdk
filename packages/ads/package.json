@@ -1,6 +1,6 @@
 {
   "name": "@gullylabs/ads",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Renamed to @swoopads/sdk (Swoop Ads). This package re-exports it so existing imports keep working; use @swoopads/sdk in new code.",
   "license": "MIT",
   "author": "Gully Labs",
@@ -105,7 +105,7 @@
     "vitest": "4.1.12"
   },
   "dependencies": {
-    "@swoopads/sdk": "^0.2.1"
+    "@swoopads/sdk": "^0.2.2"
   },
   "keywords": [
     "gully labs",

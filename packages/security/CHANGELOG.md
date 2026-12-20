@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- The npm page shows the generated README top (product banner, install line, short quickstart, links from the registry): 0.2.1 was packed before that README landed. No code change.
+
 ## 0.2.1
 
 - Package links point at the current hosts; the package is checked by the domain gate before every pack.
