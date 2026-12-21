@@ -15,28 +15,22 @@ npm i @kre8fun/embed
 
 ## Quickstart
 
-```ts
-import '@kre8fun/embed/define' // registers <kre8-coin-card>, <kre8-player> and <kre8-back-button>
+```html
+<script src="https://unpkg.com/@kre8fun/embed/dist/kre8-embed.global.js" defer></script>
 
-document.body.insertAdjacentHTML(
-  'beforeend',
-  '<kre8-coin-card coin="0x1234567890abcdef1234567890abcdef12345678"></kre8-coin-card>',
-)
+<kre8-coin-card coin="0x1234567890abcdef1234567890abcdef12345678"></kre8-coin-card>
+<kre8-back-button creator="alice"></kre8-back-button>
 ```
 
 ## What you can do
 
-- A coin card with live price, market cap, 24h change and sparkline, framed from kre8.fun
-- Web components and a React wrapper (`@kre8fun/embed/react`)
-- A one-way message protocol checked by origin and nonce: your page never runs kre8 code or holds a wallet
-- Read public profile numbers from a server with `createKre8Client()`
-- Read a coin card's numbers as JSON from `kre8.fun/embed/coin/<address>.json`
+- A coin card with price, market cap and 24h change, refreshed every 30 seconds
+- A React wrapper: `Kre8CoinCard`, `Kre8Player`, `Kre8BackButton` from `@kre8fun/embed/react`
+- A read-only data client: `createKre8Client()`
 
 ### Coming soon
 
-- Music, video, Shorts and live streams to play in `<kre8-player>`
-- The creator and coin pages that the Back button and the card's links open
-- A public coin indexer for `coin()`, `coins()` and `candles()`
+- Music, video and live players: the frames answer, nothing plays until music and video open in kre8
 
 Docs: [docs.kre8.fun/embeds](https://docs.kre8.fun/embeds/)
 
