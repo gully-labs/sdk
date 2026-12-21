@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 - 2026-12-20
+
+- README only: header and links from the Gully Labs registry; depends on `@kre8fun/embed` ^0.2.1. No code change.
+
 ## 0.2.0 - 2026-12-20
 
 - Renamed to `@kre8fun/embed`. This package now re-exports it (`.`, `/define`, `/react`, `/client` and

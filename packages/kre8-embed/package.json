@@ -1,6 +1,6 @@
 {
   "name": "@gullylabs/kre8-embed",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Renamed to @kre8fun/embed (kre8). This package re-exports it so existing imports keep working; use @kre8fun/embed in new code.",
   "license": "MIT",
   "author": "Gully Labs",
@@ -120,7 +120,7 @@
     "vitest": "4.1.12"
   },
   "dependencies": {
-    "@kre8fun/embed": "^0.2.0"
+    "@kre8fun/embed": "^0.2.1"
   },
   "keywords": [
     "kre8",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 - 2026-12-20
+
+- README only: the header, links and Install / Quickstart / What you can do come from the Gully Labs registry. No code change.
+
 ## 0.2.0 - 2026-12-20
 
 - Renamed to `@kre8fun/embed`. `@gullylabs/kre8-embed` 0.2.0 re-exports it (`.`, `/define`, `/react`, `/client` and the
