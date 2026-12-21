@@ -1,6 +1,6 @@
 {
   "name": "@kre8fun/embed",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Web components for putting kre8 on your own site: a coin card, a player and a Back this button, framed in a sandboxed iframe served from kre8.fun. React wrapper and a read-only public data client included.",
   "license": "MIT",
   "author": "Gully Labs",
