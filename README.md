@@ -10,7 +10,7 @@
 
 <p align="center"><b>You Think It, We Ship It.</b></p>
 
-<p align="center">Typed clients and embeds for Gully Labs products: tracker, Holder Map, Gully Security, kre8.fun and Gully Ads. MIT.</p>
+<p align="center">Typed clients and embeds for Gully Labs products: tracker, Holder Map, Gully Security, kre8 and Swoop Ads. MIT.</p>
 
 <p align="center">
   <a href="https://gullylabs.xyz"><img src="https://img.shields.io/badge/gullylabs.xyz-00D2FF?style=for-the-badge&labelColor=06050D&logo=googlechrome&logoColor=06050D" alt="Website"></a>
@@ -27,14 +27,14 @@
 
 # Gully Labs SDKs
 
-The Gully Labs packages on npm, all under the `@gullylabs` scope. Every package: ESM + CommonJS builds with TypeScript types, MIT, semver 0.x, a 5-minute quickstart in its README, a CHANGELOG, and a `files` allowlist (no tests, no secrets).
+The Gully Labs packages on npm, under the `@gullylabs`, `@kre8fun` and `@swoopads` scopes. Every package: ESM + CommonJS builds with TypeScript types, MIT, semver 0.x, a 5-minute quickstart in its README, a CHANGELOG, and a `files` allowlist (no tests, no secrets).
 
 | Package | What it is |
 |---|---|
 | [`@gullylabs/widgets`](packages/widgets) | Stock token tracker client, Holder Map client + `<HolderMap>`, the tracker widget + `<GullyWidget>`, and the Morion chain definition with stealth and post-quantum account helpers (`/morion`, Morion: Soon). Replaces `@gullylabs/tracker`, `@gullylabs/holders`, `@gullylabs/widget`. |
 | [`@gullylabs/security`](packages/security) | Gully Security scan-a-token API client and the "Secured by Gully Security" badge web component. |
 | [`@kre8fun/embed`](packages/kre8) | kre8 embeds: coin card, player and "Back this" button as sandboxed-iframe web components, with a React wrapper and a read-only data client. The framed pages are Soon. The old name `@gullylabs/kre8-embed` ([packages/kre8-embed](packages/kre8-embed)) re-exports it. |
-| [`@gullylabs/ads`](packages/ads) | Gully Ads publisher SDK (beta): ad slot component, signed serve requests, impression and click reporting. |
+| [`@swoopads/sdk`](packages/swoop) | Swoop Ads units for a site: banner, text and native units labelled Sponsored, with a React component. The old name `@gullylabs/ads` ([packages/ads](packages/ads)) re-exports it. |
 
 Integrate in 5 minutes: https://docs.gullylabs.xyz/integrate
 
@@ -51,14 +51,6 @@ if (isMapOk(map)) console.log(map.summary.line)
 import { GullyWidget } from '@gullylabs/widgets/widget/react'
 
 export const Nvda = () => <GullyWidget type="badge" ticker="NVDA" chain="robinhood" />
-```
-
-## Morion (Soon)
-
-Morion testnet (chain 7878787) answers on its public RPC since 2026-12-19; its explorer, faucet and bridge are not open yet. Its viem chain definition, a live check and the stealth / post-quantum helpers ship in `@gullylabs/widgets/morion`; see [packages/widgets](packages/widgets#morion-testnet) and the docs draft [docs/morion/add-morion-to-your-app.md](docs/morion/add-morion-to-your-app.md).
-
-```ts
-import { morion, isMorionLive } from '@gullylabs/widgets/morion'
 ```
 
 ## Morion (Soon)
