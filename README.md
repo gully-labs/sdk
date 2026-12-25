@@ -1,26 +1,29 @@
-<!-- gully-header:start -->
-<p align="center">
-  <a href="https://docs.gullylabs.xyz/sdk">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logotype-reversed.svg">
-      <img alt="Gully Labs" src=".github/assets/logotype-color.svg" width="300">
-    </picture>
-  </a>
-</p>
-
-<p align="center"><b>You Think It, We Ship It.</b></p>
-
-<p align="center">Typed clients and embeds for Gully Labs products: tracker, Holder Map, Gully Security, kre8.fun and Gully Ads. MIT.</p>
+<!-- gully-header:start (generated: gully-labs/.github brand/readme, do not edit by hand) -->
+<a href="https://gullylabs.xyz">
+  <picture>
+    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/sdk-dark-narrow.svg">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/sdk-light-narrow.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/sdk-dark.svg">
+    <img alt="Gully Labs: sdk. Gully Labs SDKs on npm. Widgets, Holder Map, Gully Security and kre8 embeds for your app. TypeScript, MIT." src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/sdk-light.svg" width="100%">
+  </picture>
+</a>
 
 <p align="center">
-  <a href="https://gullylabs.xyz"><img src="https://img.shields.io/badge/gullylabs.xyz-00D2FF?style=for-the-badge&labelColor=06050D&logo=googlechrome&logoColor=06050D" alt="Website"></a>
-  <a href="https://docs.gullylabs.xyz/sdk"><img src="https://img.shields.io/badge/docs.gullylabs.xyz/sdk-0B0A16?style=for-the-badge&labelColor=06050D&logo=googlechrome&logoColor=00D2FF" alt="App"></a>
-  <a href="https://docs.gullylabs.xyz"><img src="https://img.shields.io/badge/Docs-0B0A16?style=for-the-badge&labelColor=06050D&logo=readthedocs&logoColor=00D2FF" alt="Docs"></a>
-  <a href="https://discord.com/invite/tY2ErsNNBp"><img src="https://img.shields.io/badge/Discord-0B0A16?style=for-the-badge&labelColor=06050D&logo=discord&logoColor=5865F2" alt="Discord"></a>
-  <a href="https://x.com/Gully_Labs"><img src="https://img.shields.io/badge/@Gully__Labs-0B0A16?style=for-the-badge&labelColor=06050D&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://gullylabs.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/site-dark.svg"><img alt="Website: gullylabs.xyz" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/site-light.svg" height="40"></picture></a>
+  <a href="https://docs.gullylabs.xyz/sdk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/docs-sdk-dark.svg"><img alt="SDK docs" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/docs-sdk-light.svg" height="40"></picture></a>
+  <a href="https://x.com/Gully_Labs"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/x-dark.svg"><img alt="Gully Labs on X" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/x-light.svg" height="40"></picture></a>
+  <a href="https://github.com/gully-labs"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/github-dark.svg"><img alt="Gully Labs on GitHub" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/github-light.svg" height="40"></picture></a>
+  <a href="https://www.npmjs.com/org/gullylabs"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/npm-dark.svg"><img alt="@gullylabs on npm" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/npm-light.svg" height="40"></picture></a>
+</p>
+<p align="center">
+  <a href="https://www.npmjs.com/package/@gullylabs/widgets"><img alt="npm @gullylabs/widgets" src="https://img.shields.io/npm/v/%40gullylabs%2Fwidgets?color=3754A0&label=npm%20%40gullylabs%2Fwidgets"></a>
+  <a href="https://github.com/gully-labs/sdk/blob/HEAD/LICENSE"><img alt="Licence" src="https://img.shields.io/github/license/gully-labs/sdk?color=3754A0"></a>
+  <a href="https://github.com/gully-labs/sdk/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/gully-labs/sdk/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
-<p align="center"><sub>Built and run by <a href="https://gullylabs.xyz">Gully Labs</a>. You Think It, We Ship It.</sub></p>
+**What it is:** The Gully Labs packages on npm under `@gullylabs`: widgets, Holder Map, Gully Security and kre8 embeds. ESM + CommonJS with types. MIT.  
+**Install:** `npm i @gullylabs/widgets`  
+**First call:** `createHoldersClient().getMap('gully', '0x...')`: a Holder Map for a Gully Chain token, no key needed
 
 ---
 <!-- gully-header:end -->
