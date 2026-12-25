@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "build": "npm run build -w @swoopads/sdk -w @kre8fun/embed && npm run build --workspaces --if-present",
-    "test": "npm test --workspaces --if-present",
+    "test": "node --test scripts/readme.test.mjs && npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "pack:dry": "npm publish --dry-run --workspaces --access public",
     "release": "npm publish --workspaces --access public",

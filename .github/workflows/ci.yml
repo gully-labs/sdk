@@ -9,13 +9,22 @@ permissions:
   contents: read
 
 jobs:
+  readme:
+    name: root README names every package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/readme.test.mjs
   packages:
     name: typecheck, test, build, pack (${{ matrix.pkg }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        pkg: [widgets, security, kre8, kre8-embed, ads]
+        pkg: [widgets, security, kre8, kre8-embed, swoop, ads]
     defaults:
       run:
         working-directory: packages/${{ matrix.pkg }}
